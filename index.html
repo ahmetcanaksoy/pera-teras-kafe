@@ -1,426 +1,3 @@
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pera Teras Kafe &amp; Okey Salonu | Konya</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-/* ================= TEMEL DEGISKENLER VE SIFIRLAMA ================= */
-:root {
-  --bg: #f4f6f5;
-  --bg-2: #e9eee9;
-  --card: #ffffff;
-  --ink: #141c19;
-  --muted: #5d6e67;
-  --primary: #245949;
-  --primary-dark: #153c30;
-  --primary-soft: #dbeae5;
-  --accent: #c45d3c;
-  --accent-dark: #9e4325;
-  --accent-soft: #fae4dc;
-  --border: #d3e0db;
-  --shadow-sm: 0 8px 24px rgba(20, 28, 25, 0.05);
-  --shadow-lg: 0 24px 54px rgba(20, 28, 25, 0.08);
-  --shadow-glow: 0 0 40px rgba(196, 93, 60, 0.3);
-}
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; background: var(--bg); }
-body {
-  background: var(--bg);
-  color: var(--ink);
-  font-family: "Plus Jakarta Sans", sans-serif;
-  line-height: 1.6;
-  overflow-x: hidden;
-  min-height: 100vh;
-}
-a { color: inherit; text-decoration: none; }
-button, input, select { font-family: inherit; }
-.wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
-
-/* ================= ACILIS ANIMASYONU (PRELOADER) ================= */
-.preloader {
-  position: fixed; inset: 0; z-index: 99999;
-  background: linear-gradient(135deg, #f9fbf9 0%, #e9eee9 100%);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
-  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.8s;
-}
-.preloader.hide { opacity: 0; visibility: hidden; pointer-events: none; }
-.pre-stage { position: relative; width: 160px; height: 160px; display: flex; align-items: center; justify-content: center; }
-.pre-pulse {
-  position: absolute; inset: -15px; border-radius: 50%;
-  border: 2px solid rgba(36, 89, 73, 0.3);
-  animation: pulseOut 2s infinite ease-out;
-}
-.pre-ring {
-  width: 130px; height: 130px; border-radius: 50%; padding: 4px;
-  background: conic-gradient(from 0deg, var(--primary), var(--accent), var(--primary-soft), var(--primary));
-  animation: spinCw 1.6s linear infinite; display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 16px 40px rgba(36, 89, 73, 0.25);
-}
-.pre-ring img {
-  width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: #14100d;
-  animation: spinCcw 1.6s linear infinite;
-}
-.pre-brand {
-  font-family: "Cormorant Garamond", serif; font-size: 2.4rem; font-weight: 800;
-  letter-spacing: 3px; color: var(--ink); animation: riseUp 0.8s ease forwards;
-}
-.pre-bar {
-  width: 240px; height: 6px; border-radius: 999px; background: #dce5e1; overflow: hidden;
-  box-shadow: inset 0 2px 4px rgba(0,0,0,0.06);
-}
-.pre-bar span {
-  display: block; height: 100%; width: 0%;
-  background: linear-gradient(90deg, var(--primary), var(--accent));
-  animation: barFill 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-@keyframes pulseOut { 0% { transform: scale(0.9); opacity: 1; } 100% { transform: scale(1.3); opacity: 0; } }
-@keyframes spinCw { to { transform: rotate(360deg); } }
-@keyframes spinCcw { to { transform: rotate(-360deg); } }
-@keyframes riseUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes barFill { to { width: 100%; } }
-
-/* ================= UST NAVIGASYON ================= */
-header {
-  position: sticky; top: 0; z-index: 100;
-  background: rgba(244, 246, 245, 0.94); backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--border);
-}
-.nav { height: 86px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.brand { display: flex; align-items: center; gap: 14px; cursor: pointer; }
-.brand img {
-  width: 56px; height: 56px; border-radius: 50%; object-fit: cover;
-  border: 2px solid var(--primary); background: #141c19; transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.brand:hover img { transform: scale(1.1) rotate(-6deg); box-shadow: 0 10px 24px rgba(36, 89, 73, 0.3); }
-.brand-t { font-family: "Cormorant Garamond", serif; font-size: 1.6rem; font-weight: 800; line-height: 1.1; color: var(--ink); }
-.brand-s { font-size: 0.72rem; color: var(--muted); font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; }
-
-.nav-links { display: flex; gap: 28px; align-items: center; }
-.nav-links button, .nav-links a {
-  background: none; border: none; font-size: 0.94rem; font-weight: 700; color: #3c4b45;
-  cursor: pointer; position: relative; padding: 6px 0; transition: color 0.25s; text-decoration: none;
-}
-.nav-links button::after, .nav-links a::after {
-  content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 2px;
-  background: var(--accent); transition: width 0.3s ease;
-}
-.nav-links button:hover, .nav-links a:hover { color: var(--primary-dark); }
-.nav-links button:hover::after, .nav-links a:hover::after { width: 100%; }
-
-.nav-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  padding: 12px 20px; border-radius: 14px; font-weight: 800; font-size: 0.9rem;
-  cursor: pointer; border: none; transition: all 0.25s ease; text-decoration: none;
-}
-.btn:hover { transform: translateY(-3px); }
-.btn:active { transform: scale(0.97); }
-.btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; box-shadow: 0 10px 24px rgba(36, 89, 73, 0.25); }
-.btn-accent { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: #fff; box-shadow: 0 10px 24px rgba(196, 93, 60, 0.25); }
-.btn-soft { background: #fff; color: var(--ink); border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
-.btn-soft:hover { border-color: var(--primary); color: var(--primary-dark); box-shadow: 0 10px 24px rgba(36, 89, 73, 0.15); }
-.cart-badge { background: var(--accent); color: #fff; font-size: 0.75rem; padding: 2px 8px; border-radius: 999px; }
-
-/* ================= GORUNUM KONTROLU (EKRANLAR ARASI GECIS) ================= */
-.hidden-screen { display: none !important; }
-
-/* ================= 1. ANA SAYFA VE DEV MERKEZ MENU BUTONU ================= */
-.hero-center {
-  min-height: 80vh;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  text-align: center; padding: 60px 20px;
-  background: 
-    radial-gradient(circle at 15% 20%, rgba(36, 89, 73, 0.12), transparent 45%),
-    radial-gradient(circle at 85% 80%, rgba(196, 93, 60, 0.12), transparent 45%),
-    linear-gradient(180deg, #fdfefe 0%, var(--bg) 100%);
-}
-.hero-logo-wrap {
-  position: relative; margin-bottom: 24px;
-  animation: floatCenter 5s infinite alternate ease-in-out;
-}
-@keyframes floatCenter { from { transform: translateY(0); } to { transform: translateY(-12px); } }
-.hero-logo-wrap img {
-  width: 140px; height: 140px; border-radius: 50%; object-fit: cover;
-  border: 4px solid var(--primary); box-shadow: 0 16px 40px rgba(36, 89, 73, 0.3); background: #14100d;
-}
-.hero-center h1 {
-  font-family: "Cormorant Garamond", serif; font-size: clamp(3rem, 6vw, 4.5rem);
-  font-weight: 800; line-height: 1.1; color: var(--ink); margin-bottom: 16px;
-}
-.hero-center h1 span { color: var(--accent); font-style: italic; }
-.hero-center p {
-  font-size: 1.15rem; color: var(--muted); max-width: 600px; margin: 0 auto 48px; font-weight: 500;
-}
-
-/* Devasa Gösterişli Menü Butonu */
-.huge-menu-btn {
-  position: relative;
-  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-  color: #fff; border: none; border-radius: 999px;
-  padding: 22px 64px; font-size: 1.4rem; font-weight: 800; letter-spacing: 2px;
-  cursor: pointer; overflow: hidden;
-  box-shadow: 0 20px 50px rgba(36, 89, 73, 0.35);
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
-}
-.huge-menu-btn::before {
-  content: ""; position: absolute; inset: 0; border-radius: 999px;
-  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.2); pointer-events: none;
-}
-.huge-menu-btn::after {
-  content: ""; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
-  background: linear-gradient(45deg, transparent, rgba(255,255,255,0.2), transparent);
-  transform: rotate(45deg) translateY(-100%); transition: transform 0.6s ease;
-}
-.huge-menu-btn:hover {
-  transform: translateY(-6px) scale(1.03);
-  box-shadow: 0 28px 60px rgba(36, 89, 73, 0.45), var(--shadow-glow);
-}
-.huge-menu-btn:hover::after { transform: rotate(45deg) translateY(100%); }
-.huge-menu-btn:active { transform: scale(0.96); }
-
-/* Hizli Erisim Kartlari (Hero Alti) */
-.hero-quick-bar {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 20px; max-width: 1000px; margin: 40px auto 0; width: 100%;
-}
-.hq-card {
-  background: var(--card); border: 1px solid var(--border); border-radius: 20px;
-  padding: 24px; text-align: left; box-shadow: var(--shadow-sm); cursor: pointer;
-  transition: transform 0.3s ease, border-color 0.3s ease;
-}
-.hq-card:hover { transform: translateY(-5px); border-color: var(--primary); box-shadow: var(--shadow-lg); }
-.hq-title { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; font-weight: 800; letter-spacing: 1px; }
-.hq-val { font-size: 1.25rem; font-weight: 800; color: var(--ink); margin: 6px 0 12px; }
-.hq-link { font-size: 0.9rem; font-weight: 800; color: var(--accent); }
-
-/* ================= 2. KATEGORILER EKRANI (Menuye tiklaninca) ================= */
-.menu-stage { min-height: 80vh; padding: 48px 0 80px; animation: fadeInStage 0.4s ease forwards; }
-@keyframes fadeInStage { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-
-.stage-header {
-  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
-  background: var(--card); border: 1px solid var(--border); border-radius: 24px;
-  padding: 20px 28px; margin-bottom: 36px; box-shadow: var(--shadow-sm);
-}
-.stage-title { font-family: "Cormorant Garamond", serif; font-size: 2.4rem; font-weight: 800; color: var(--ink); line-height: 1; }
-.stage-desc { font-size: 0.95rem; font-weight: 600; color: var(--muted); }
-
-.big-cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 26px; }
-.big-cat-card {
-  background: var(--card); border: 2px solid var(--border); border-radius: 28px;
-  overflow: hidden; cursor: pointer; text-align: left; box-shadow: var(--shadow-sm);
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s ease, box-shadow 0.3s ease;
-  display: flex; flex-direction: column;
-}
-.big-cat-card:hover {
-  transform: translateY(-8px) scale(1.02); border-color: var(--primary);
-  box-shadow: 0 24px 48px rgba(36, 89, 73, 0.18);
-}
-.big-cat-img { height: 200px; position: relative; overflow: hidden; background: var(--bg-2); }
-.big-cat-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
-.big-cat-card:hover .big-cat-img img { transform: scale(1.1); }
-.big-cat-body { padding: 24px; display: flex; flex-direction: column; justify-content: space-between; flex: 1; }
-.big-cat-name { font-family: "Cormorant Garamond", serif; font-size: 2rem; font-weight: 800; color: var(--ink); margin-bottom: 8px; line-height: 1.1; }
-.big-cat-desc { font-size: 0.92rem; color: var(--muted); margin-bottom: 20px; font-weight: 500; }
-.big-cat-go { font-size: 0.95rem; font-weight: 800; color: var(--accent); display: flex; align-items: center; gap: 6px; }
-
-/* ================= 3. URUNLER EKRANI (Kategori secilince) ================= */
-.products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
-.p-card {
-  background: var(--card); border: 1px solid var(--border); border-radius: 24px;
-  overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow-sm);
-  transition: transform 0.3s ease, border-color 0.3s ease; animation: fadeInStage 0.4s ease forwards;
-}
-.p-card:hover { transform: translateY(-6px); border-color: var(--primary); box-shadow: var(--shadow-lg); }
-.p-body { padding: 22px; display: flex; flex-direction: column; justify-content: space-between; flex: 1; }
-.p-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 8px; border-bottom: 1px dashed var(--border); padding-bottom: 12px; }
-.p-name { font-weight: 800; font-size: 1.15rem; color: var(--ink); flex: 1; line-height: 1.3; }
-.p-price { font-weight: 800; font-size: 1.25rem; color: var(--primary-dark); white-space: nowrap; background: var(--primary-soft); padding: 4px 12px; border-radius: 12px; }
-.p-desc { font-size: 0.9rem; color: var(--muted); margin-bottom: 18px; font-weight: 500; }
-.p-foot { display: flex; justify-content: space-between; align-items: center; }
-.p-tag { font-size: 0.75rem; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; }
-
-/* ================= BARISTA & OKEY YAZBOZ ================= */
-.studio-section { padding: 60px 0; background: var(--card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-top: 40px; }
-.studio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
-.panel { background: var(--bg); border: 1px solid var(--border); border-radius: 28px; padding: 32px; box-shadow: var(--shadow-sm); }
-.panel h3 { font-family: "Cormorant Garamond", serif; font-size: 1.9rem; font-weight: 800; margin-bottom: 8px; color: var(--ink); }
-.panel p { font-size: 0.95rem; color: var(--muted); margin-bottom: 22px; }
-.opt-label { display: block; font-size: 0.8rem; font-weight: 800; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
-.chip-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
-.chip {
-  padding: 10px 18px; border-radius: 12px; border: 1px solid var(--border); background: var(--card);
-  font-size: 0.88rem; font-weight: 700; cursor: pointer; transition: all 0.2s; color: var(--ink);
-}
-.chip.sel { background: var(--primary); color: #fff; border-color: var(--primary); box-shadow: 0 4px 12px rgba(36,89,73,0.2); }
-.craft-box {
-  margin-top: 24px; padding: 18px 22px; border-radius: 16px; background: var(--primary-soft);
-  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; border: 1px solid rgba(36,89,73,0.2);
-}
-
-.okey-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 20px; }
-.player-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.02); }
-.player-card input { width: 100%; border: none; background: transparent; font-weight: 800; font-size: 1rem; color: var(--ink); margin-bottom: 12px; outline: none; }
-.score-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.score-num { font-size: 1.6rem; font-weight: 800; color: var(--accent); }
-.s-btn { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-2); font-weight: 800; font-size: 1.1rem; cursor: pointer; transition: background 0.2s, color 0.2s; color: var(--ink); }
-.s-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
-
-/* ================= SEPET CEKMECESI ================= */
-.drawer-bg { position: fixed; inset: 0; background: rgba(20,28,25,0.5); z-index: 120; display: none; backdrop-filter: blur(4px); }
-.drawer-bg.open { display: block; }
-.drawer {
-  position: fixed; top: 0; right: -420px; width: 100%; max-width: 400px; height: 100vh; background: var(--card);
-  z-index: 130; padding: 28px; display: flex; flex-direction: column; justify-content: space-between;
-  box-shadow: -16px 0 48px rgba(0,0,0,0.15); transition: right 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.drawer.open { right: 0; }
-.cart-list { flex: 1; overflow-y: auto; margin: 20px 0; display: flex; flex-direction: column; gap: 12px; padding-right: 8px; }
-.cart-item {
-  display: flex; justify-content: space-between; align-items: center;
-  background: var(--bg); border: 1px solid var(--border); padding: 14px 16px; border-radius: 16px;
-}
-.table-sel { width: 100%; padding: 14px; border-radius: 14px; border: 2px solid var(--border); margin-bottom: 12px; font-weight: 800; font-size: 1rem; outline: none; }
-.table-sel:focus { border-color: var(--primary); }
-
-/* ================= FOOTER & TOAST ================= */
-footer { background: var(--bg-2); border-top: 1px solid var(--border); padding: 40px 0; color: var(--muted); font-size: 0.95rem; }
-.foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
-.toast {
-  position: fixed; bottom: 24px; right: 24px; background: var(--ink); color: #fff; font-weight: 700; font-size: 0.95rem;
-  padding: 14px 22px; border-radius: 14px; box-shadow: 0 16px 32px rgba(0,0,0,0.25);
-  opacity: 0; transform: translateY(16px); pointer-events: none; transition: 0.3s cubic-bezier(0.22, 1, 0.36, 1); z-index: 9999;
-}
-.toast.show { opacity: 1; transform: translateY(0); }
-
-@media(max-width: 960px) {
-  .hero-center h1 { font-size: 2.8rem; }
-  .studio-grid { grid-template-columns: 1fr; }
-  .nav-links { display: none; }
-}
-</style>
-</head>
-<body>
-
-<!-- ACILIS ANIMASYONU -->
-<div class="preloader" id="preloader">
-  <div class="pre-stage">
-    <div class="pre-pulse"></div>
-    <div class="pre-ring">
-      <img src="logo.png" alt="Pera Teras Logo" onerror="this.style.display='none'">
-    </div>
-  </div>
-  <div class="pre-brand">PERA TERAS</div>
-  <div class="pre-sub">Kafe &amp; Okey Salonu</div>
-  <div class="pre-bar"><span></span></div>
-</div>
-
-<!-- UST MENU -->
-<header>
-  <div class="wrap nav">
-    <div class="brand" onclick="showHomeScreen()">
-      <img src="logo.png" alt="Pera Teras Logo" onerror="this.style.display='none'">
-      <div>
-        <div class="brand-t">Pera Teras</div>
-        <div class="brand-s">Kafe &amp; Okey Salonu • Konya</div>
-      </div>
-    </div>
-
-    <nav class="nav-links">
-      <button type="button" onclick="showHomeScreen()">Ana Sayfa</button>
-      <button type="button" onclick="openCategoriesScreen()">Menü</button>
-      <a href="#atolye" onclick="showHomeScreen()">Barista &amp; Okey</a>
-      <a href="qr.html">QR Kod</a>
-    </nav>
-
-    <div class="nav-right">
-      <a href="tel:155" class="btn btn-accent">Taksi Çağır</a>
-      <button type="button" class="btn btn-soft" onclick="toggleCart()">
-        Sipariş Notu <span class="cart-badge" id="cartCount">0</span>
-      </button>
-    </div>
-  </div>
-</header>
-
-<!-- ==================== 1. ANA SAYFA (DEV MENU BUTONU ILE) ==================== -->
-<main id="homeScreen">
-  <section class="hero-center">
-    <div class="hero-logo-wrap">
-      <img src="logo.png" alt="Pera Teras Logo" onerror="this.style.display='none'">
-    </div>
-    <h1>Pera Teras'a <span>Hoş Geldiniz</span></h1>
-    <p>Konya'nın en eşsiz teras manzarası eşliğinde, özenle hazırlanan sıcak & soğuk içeceklerimizi, enfes tatlılarımızı ve özel aperatiflerimizi keşfedin.</p>
-    
-    <!-- DEV MENU BUTONU -->
-    <button type="button" class="huge-menu-btn" onclick="openCategoriesScreen()">
-      MENÜYÜ AÇ
-    </button>
-    
-    <div class="hero-quick-bar">
-      <div class="hq-card" onclick="window.location.href='tel:155'">
-        <div class="hq-title">Ulaşım</div>
-        <div class="hq-val">Konya Taksi</div>
-        <div class="hq-link">Hemen Taksi Çağır →</div>
-      </div>
-      <div class="hq-card" onclick="window.location.href='qr.html'">
-        <div class="hq-title">Dijital Erişim</div>
-        <div class="hq-val">Masa QR Kodu</div>
-        <div class="hq-link">QR Menüyü İndir →</div>
-      </div>
-      <div class="hq-card" onclick="window.open('https://maps.google.com/?q=Pera+Teras+Okey+Salonu+Konya','_blank')">
-        <div class="hq-title">Lokasyon</div>
-        <div class="hq-val">Haritada Bul</div>
-        <div class="hq-link">Yol Tarifi Al →</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- BARISTA & OKEY YAZBOZ -->
-  <section id="atolye" class="studio-section">
-    <div class="wrap studio-grid">
-      <div class="panel">
-        <h3>Barista Atölyesi</h3>
-        <p>Kendi damak tadına uygun kahveni tasarla ve masana özel sipariş notuna ekle.</p>
-        <div class="opt-group">
-          <span class="opt-label">1. Kahve Bazı</span>
-          <div class="chip-row" id="baseChips"></div>
-        </div>
-        <div class="opt-group">
-          <span class="opt-label">2. Süt Tercihi</span>
-          <div class="chip-row" id="milkChips"></div>
-        </div>
-        <div class="opt-group">
-          <span class="opt-label">3. Aroma Dokunuşu</span>
-          <div class="chip-row" id="syrupChips"></div>
-        </div>
-        <div class="craft-box">
-          <div>
-            <div style="font-size:0.75rem;color:var(--primary-dark);font-weight:800">KAHVEN HAZIR:</div>
-            <div id="customTitle" style="font-weight:800;font-size:1.05rem;color:var(--ink)">Latte • Normal Süt • Sade</div>
-          </div>
-          <button type="button" class="btn btn-primary" onclick="addCustomCoffee()">+ Ekle</button>
-        </div>
-      </div>
-
-      <div class="panel">
-        <h3>Okey Yazboz (Dijital Skor)</h3>
-        <p>Oyuncu isimlerini değiştirin, el bitimlerinde ceza ve puanları anlık olarak toplayın.</p>
-        <div class="okey-grid" id="okeyPlayers"></div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:24px;">
-          <a href="tel:155" class="btn btn-accent">Çıkış İçin Taksi Çağır</a>
-          <button type="button" class="btn btn-soft" onclick="resetOkey()">Tüm Skorları Sıfırla</button>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
 <!-- ==================== 2. KATEGORILER EKRANI ==================== -->
 <section id="categoriesScreen" class="menu-stage hidden-screen">
   <div class="wrap">
@@ -436,7 +13,7 @@ footer { background: var(--bg-2); border-top: 1px solid var(--border); padding: 
   </div>
 </section>
 
-<!-- ==================== 3. URUNLER VE FIYATLAR EKRANI ==================== -->
+<!-- ==================== 3. URUNLER VE ATOLYE EKRANI ==================== -->
 <section id="productsScreen" class="menu-stage hidden-screen">
   <div class="wrap">
     <div class="stage-header">
@@ -512,6 +89,7 @@ setTimeout(dismissPreloader, 1800);
 
 /* VERI TABANI (KATEGORILER VE URUNLER) */
 var CATEGORIES = [
+  {name:"Kendi Kahveni Oluştur", desc:"Damak tadına göre kahve bazını, sütünü ve aromasını seçerek özel kahveni tasarla", img:"https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=600&q=80"},
   {name:"Sıcak Kahveler", desc:"Geleneksel Türk kahvesi, espresso, latte ve sıcak kahve çeşitleri", img:"https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=600&q=80"},
   {name:"Soğuk Kahveler", desc:"Buzlu latte, frappe, cold brew ve ferahlatıcı kahveler", img:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80"},
   {name:"Bitki Çayları", desc:"Ada çayı, elma çayı, kış çayı ve rahatlatıcı doğal çaylar", img:"https://images.unsplash.com/photo-1597481499750-3e6b22637e12?auto=format&fit=crop&w=600&q=80"},
@@ -519,7 +97,7 @@ var CATEGORIES = [
   {name:"Aperatifler", desc:"Patates kızartması, soğan halkası, çıtır sepet ve kuruyemiş", img:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&q=80"},
   {name:"Mokteyller", desc:"Alkolsüz özel karışım meyve kokteylleri ve aromalı içecekler", img:"https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=600&q=80"},
   {name:"Kruvasanlar", desc:"Tereyağlı, çikolata dolgulu ve çilekli taze fırın kruvasanları", img:"https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80"},
-  {name:"Tatlılar", desc:"Limonlu, frambuazlı, San Sebastian cheesecake ve günlük tatlılar", img:"https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=600&q=80"}
+  {name:"Tatlılar", desc:"Limonlu, frambuazlı, San Sebastian cheesecake ve tatlılar", img:"https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=600&q=80"}
 ];
 
 var MENU_ITEMS = [
@@ -537,11 +115,10 @@ var MENU_ITEMS = [
   {c:"Soğuk Kahveler", n:"Cold Brew", pt:"160.00 ₺", d:"12 saat soğuk suda demlenmiş, asiditesi düşük yumuşak kahve."},
   {c:"Soğuk Kahveler", n:"Frappe", pt:"170.00 ₺", d:"Özel kahve karışımı, süt ve buzun blenderdan geçirilmiş hali."},
 
-  /* BITKI CAYLARI (OZEL ISTEK) */
+  /* BITKI CAYLARI */
   {c:"Bitki Çayları", n:"Ada Çayı", pt:"120.00 ₺", d:"Taze ada çayı yapraklarıyla hazırlanan rahatlatıcı bitki çayı."},
   {c:"Bitki Çayları", n:"Elma Çayı", pt:"120.00 ₺", d:"Kurutulmuş elma dilimleri ve tarçın çubuğu ile ferahlatıcı lezzet."},
   {c:"Bitki Çayları", n:"Yeşil Çay", pt:"120.00 ₺", d:"Antioksidan kaynağı, limon dilimi eşliğinde yeşil çay."},
-  {c:"Bitki Kohveleri", n:"Ihlamur", pt:"120.00 ₺", d:"Soğuk günlerin vazgeçilmezi, ballı ve limonlu taze ıhlamur."}, /* Yazım hatası değil, array filtresi için düzeltilecek */
   {c:"Bitki Çayları", n:"Ihlamur", pt:"120.00 ₺", d:"Soğuk günlerin vazgeçilmezi, ballı ve limonlu taze ıhlamur."},
   {c:"Bitki Çayları", n:"Kış Çayı", pt:"130.00 ₺", d:"Zencefil, karanfil, tarçın ve turunçgillerin enerji veren karışımı."},
   {c:"Bitki Çayları", n:"Nane Limon", pt:"120.00 ₺", d:"Taze nane yaprakları ve taze sıkım limonla kaynatılmış çay."},
@@ -551,7 +128,288 @@ var MENU_ITEMS = [
   {c:"Soğuk İçecekler", n:"Çilekli Limonata", pt:"125.00 ₺", d:"Taze çilek püresi ile tatlandırılmış ev yapımı limonata."},
   {c:"Soğuk İçecekler", n:"Milkshake (Çikolata/Çilek/Muz)", pt:"160.00 ₺", d:"Süt, dondurma ve özel soslarla hazırlanan soğuk içecek."},
   {c:"Soğuk İçecekler", n:"Buzlu Çay (Şeftali/Limon)", pt:"90.00 ₺", d:"Ferahlatıcı, buz gibi soğuk çay."},
-  {c:"Soğuk İçecekler", n:"Churchill", pt:"100.00 ₺", d:"Maden suyu, limon ve tuzun efsanevi ferahlatıcı karışımı."},
+
+  /* APERATIFLER */
+  {c:"Aperatifler", n:"Pera Çıtır Sepet", pt:"280.00 ₺", d:"Baharatlı patates, soğan halkası, sosis, çıtır tavuk ve dip soslar."},
+  {c:"Aperatifler", n:"Çıtır Soğan Halkası (8'li)", pt:"140.00 ₺", d:"Altın sarısı kızarmış çıtır soğan halkaları ve barbekü sos."},
+  {c:"Aperatifler", n:"Patates Kızartması", pt:"120.00 ₺", d:"Özel baharat çeşnili anne patatesi."},
+  {c:"Aperatifler", n:"Karışık Lüks Kuruyemiş", pt:"180.00 ₺", d:"Okey masalarının vazgeçilmezi taze kavrulmuş fındık, fıstık, badem."},
+
+  /* MOKTEYLLER */
+  {c:"Mokteyller", n:"Tropikal Mango Mokteyl", pt:"175.00 ₺", d:"Mango püresi, taze limon ve soda ferahlığıyla alkolsüz özel karışım."},
+  {c:"Mokteyller", n:"Mavi Lagün", pt:"175.00 ₺", d:"Blue Curaçao aroması, sprite ve limon ile buzlu, narenciye notalı içecek."},
+  {c:"Mokteyller", n:"Orman Meyveli Fizz", pt:"180.00 ₺", d:"Böğürtlen, ahududu, taze nane ve limonlu soda karışımı."},
+
+  /* KRUVASANLAR */
+  {c:"Kruvasanlar", n:"Sade Tereyağlı Kruvasan", pt:"140.00 ₺", d:"Fırından yeni çıkmış, katmanlı, dışı çıtır içi yumuşak kruvasan."},
+  {c:"Kruvasanlar", n:"Belçika Çikolatalı Kruvasan", pt:"175.00 ₺", d:"İçinde yoğun eritilmiş sıcak çikolata, pudra şekeri ile servis."},
+  {c:"Kruvasanlar", n:"Çilekli & Kremalı Kruvasan", pt:"195.00 ₺", d:"Özel pastacı kreması ve taze çilek dilimleriyle zenginleştirilmiş."},
+
+  /* TATLILAR */
+  {c:"Tatlılar", n:"Limonlu Cheesecake", pt:"250.00 ₺", d:"Ferahlatıcı limon soslu, kremsi kıvamlı efsane dilim."},
+  {c:"Tatlılar", n:"Frambuazlı Cheesecake", pt:"250.00 ₺", d:"Taze orman meyveli, yoğun frambuaz soslu imza cheesecake."},
+  {c:"Tatlılar", n:"San Sebastian Cheesecake", pt:"270.00 ₺", d:"Karamelize üst yüzeyi ve akışkan iç dokusuyla, çikolata sos eşliğinde."}
+];
+
+/* EKRAN YONETIMI */
+function showHomeScreen() {
+  document.getElementById("homeScreen").classList.remove("hidden-screen");
+  document.getElementById("categoriesScreen").classList.add("hidden-screen");
+  document.getElementById("productsScreen").classList.add("hidden-screen");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function openCategoriesScreen() {
+  document.getElementById("homeScreen").classList.add("hidden-screen");
+  document.getElementById("productsScreen").classList.add("hidden-screen");
+  document.getElementById("categoriesScreen").classList.remove("hidden-screen");
+  renderBigCategories();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderBigCategories() {
+  var html = "";
+  for (var i = 0; i < CATEGORIES.length; i++) {
+    var cat = CATEGORIES[i];
+    var isCustom = (cat.name === "Kendi Kahveni Oluştur");
+    var count = isCustom ? "Özel Atölye" : MENU_ITEMS.filter(function(x) { return x.c === cat.name; }).length + " Çeşit";
+    
+    html += '<button type="button" class="big-cat-card" onclick="openSingleCategory(' + i + ')">'
+      + '<div class="big-cat-img"><img src="' + cat.img + '" alt="' + cat.name + '"><span class="big-cat-badge">' + count + '</span></div>'
+      + '<div class="big-cat-body">'
+      + '<div><h3 class="big-cat-name">' + cat.name + '</h3><p class="big-cat-desc">' + cat.desc + '</p></div>'
+      + '<div class="big-cat-go">İçeriği Aç ve İncele →</div>'
+      + '</div></button>';
+  }
+  document.getElementById("bigCatGrid").innerHTML = html;
+}
+
+function openSingleCategory(idx) {
+  var catObj = CATEGORIES[idx];
+  document.getElementById("categoriesScreen").classList.add("hidden-screen");
+  document.getElementById("productsScreen").classList.remove("hidden-screen");
+  document.getElementById("currentCatTitle").textContent = catObj.name;
+  
+  if(catObj.name === "Kendi Kahveni Oluştur") {
+    document.getElementById("currentCatCount").textContent = "Özel Kahve Atölyesi";
+    document.getElementById("productsGrid").innerHTML = '<div id="craftContainer" style="grid-column: 1 / -1;"></div>';
+    renderCraft();
+  } else {
+    var items = MENU_ITEMS.filter(function(it) { return it.c === catObj.name; });
+    document.getElementById("currentCatCount").textContent = items.length + " ürün listeleniyor";
+    var html = "";
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      html += '<article class="p-card">'
+        + '<div class="p-body">'
+        + '<div><div class="p-top"><h3 class="p-name">' + it.n + '</h3><span class="p-price">' + it.pt + '</span></div>'
+        + '<p class="p-desc">' + it.d + '</p></div>'
+        + '<div class="p-foot"><span class="p-tag">' + it.c + '</span>'
+        + '<button type="button" class="add-btn" onclick="addToCart(\'' + it.n.replace(/'/g, "\\'") + '\')">+ Siparişe Ekle</button></div>'
+        + '</div></article>';
+    }
+    document.getElementById("productsGrid").innerHTML = html;
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* BARISTA ATOLYESI (Kendi Kahveni Oluştur Sekmesi Icin) */
+var BASES = ["Latte", "Americano", "Filtre Kahve", "Espresso", "Frappe"];
+var MILKS = ["Normal Süt", "Laktozsuz", "Yulaf Sütü", "Badem Sütü", "Sütsüz"];
+var SYRUPS = ["Sade", "Karamel", "Vanilya", "Fındık", "Beyaz Çikolata"];
+var selBase = BASES[0], selMilk = MILKS[0], selSyrup = SYRUPS[0];
+
+function renderCraft() {
+  var container = document.getElementById("craftContainer");
+  if(!container) return;
+  var bHtml = BASES.map(function(b){ return '<button type="button" class="chip'+(b===selBase?' sel':'')+'" onclick="selBase=\''+b+'\';renderCraft()">'+b+'</button>'; }).join("");
+  var mHtml = MILKS.map(function(m){ return '<button type="button" class="chip'+(m===selMilk?' sel':'')+'" onclick="selMilk=\''+m+'\';renderCraft()">'+m+'</button>'; }).join("");
+  var sHtml = SYRUPS.map(function(s){ return '<button type="button" class="chip'+(s===selSyrup?' sel':'')+'" onclick="selSyrup=\''+s+'\';renderCraft()">'+s+'</button>'; }).join("");
+  
+  container.innerHTML = '<div class="craft-panel">'
+    + '<h3 style="font-family:\'Cormorant Garamond\',serif;font-size:2rem;font-weight:800;color:var(--ink);margin-bottom:8px;">Kendi Kahveni Oluştur</h3>'
+    + '<p style="color:var(--muted);font-size:1rem;font-weight:500;margin-bottom:28px;">Kahve bazını, sütünü ve aromasını seçerek kendi özel tarifini sipariş notuna ekle.</p>'
+    + '<div style="margin-bottom:16px"><span class="opt-label">1. Kahve Bazı</span><div class="chip-row">' + bHtml + '</div></div>'
+    + '<div style="margin-bottom:16px"><span class="opt-label">2. Süt Tercihi</span><div class="chip-row">' + mHtml + '</div></div>'
+    + '<div style="margin-bottom:16px"><span class="opt-label">3. Aroma Dokunuşu</span><div class="chip-row">' + sHtml + '</div></div>'
+    + '<div class="craft-box">'
+    + '<div><div style="font-size:0.75rem;color:var(--primary-dark);font-weight:800;letter-spacing:1px;">ÖZEL SEÇİMİN:</div>'
+    + '<div style="font-weight:800;font-size:1.1rem;color:var(--ink);margin-top:2px;">' + selBase + ' • ' + selMilk + ' • ' + selSyrup + '</div></div>'
+    + '<button type="button" class="btn btn-primary" onclick="addCustomCoffee()">+ Siparişe Ekle</button>'
+    + '</div></div>';
+}
+function addCustomCoffee() { addToCart("Özel Atölye: " + selBase + " (" + selMilk + ", " + selSyrup + ")"); }
+
+/* SIPARIS NOTU CEKMECESI */
+var cart = [];
+function addToCart(name) {
+  var found = false;
+  for (var i = 0; i < cart.length; i++) { if (cart[i].name === name) { cart[i].qty++; found = true; break; } }
+  if (!found) cart.push({ name: name, qty: 1 });
+  updateCartUI();
+  showToast("Listeye eklendi: " + name);
+}
+function removeCart(idx) { cart.splice(idx, 1); updateCartUI(); }
+function updateCartUI() {
+  var totalQty = 0; var html = "";
+  for (var i = 0; i < cart.length; i++) {
+    totalQty += cart[i].qty;
+    html += '<div class="cart-item"><div><strong style="color:var(--ink);font-size:0.95rem;display:block;margin-bottom:2px">' + cart[i].name + '</strong>'
+      + '<span style="font-size:0.8rem;color:var(--primary);font-weight:800">Miktar: ' + cart[i].qty + '</span></div>'
+      + '<button type="button" class="s-btn" style="background:#fce9e2;color:#c45d3c" onclick="removeCart(' + i + ')">X</button></div>';
+  }
+  document.getElementById("cartCount").textContent = totalQty;
+  document.getElementById("cartList").innerHTML = html || '<div style="text-align:center;padding:40px 0;color:var(--muted);font-weight:600">Henüz sipariş notu eklemediniz.</div>';
+}
+function toggleCart() {
+  document.getElementById("drawer").classList.toggle("open");
+  document.getElementById("drawerBg").classList.toggle("open");
+}
+function copyOrder() {
+  if (cart.length === 0) { showToast("Önce listeye ürün eklemelisiniz."); return; }
+  var masa = document.getElementById("tableNo").value;
+  var lines = ["Pera Teras Sipariş Notu (" + masa + "):"];
+  for (var i = 0; i < cart.length; i++) { lines.push("👉 " + cart[i].qty + " Adet x " + cart[i].name); }
+  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(lines.join("\n")).catch(function(){}); }
+  showToast("Sipariş notu başarıyla kopyalandı!");
+}
+function showToast(msg) {
+  var t = document.getElementById("toast"); t.textContent = msg;
+  t.classList.add("show"); setTimeout(function() { t.classList.remove("show"); }, 2800);
+}
+</script>
+</body>
+</html>
+<!-- ==================== 2. KATEGORILER EKRANI ==================== -->
+<section id="categoriesScreen" class="menu-stage hidden-screen">
+  <div class="wrap">
+    <div class="stage-header">
+      <div>
+        <h2 class="stage-title">Menü Kategorileri</h2>
+        <p class="stage-desc">Lütfen incelemek istediğiniz menü başlığına dokunun.</p>
+      </div>
+      <button type="button" class="btn btn-soft" onclick="showHomeScreen()">← Ana Sayfaya Dön</button>
+    </div>
+
+    <div class="big-cat-grid" id="bigCatGrid"></div>
+  </div>
+</section>
+
+<!-- ==================== 3. URUNLER VE ATOLYE EKRANI ==================== -->
+<section id="productsScreen" class="menu-stage hidden-screen">
+  <div class="wrap">
+    <div class="stage-header">
+      <div>
+        <h2 class="stage-title" id="currentCatTitle">Kategori Adı</h2>
+        <p class="stage-desc" id="currentCatCount">0 ürün listeleniyor</p>
+      </div>
+      <button type="button" class="btn btn-soft" onclick="openCategoriesScreen()">← Kategorilere Dön</button>
+    </div>
+
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <div class="wrap foot">
+    <div style="display:flex;align-items:center;gap:14px">
+      <img src="logo.png" alt="Logo" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--primary)" onerror="this.style.display='none'">
+      <div>
+        <strong style="color:var(--ink);font-size:1.1rem">Pera Teras Kafe &amp; Okey Salonu</strong>
+        <div style="font-size:0.85rem">Konya • Tüm Hakları Saklıdır © 2026</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <button type="button" class="btn btn-soft" onclick="openCategoriesScreen()">Tüm Menü</button>
+      <a href="qr.html" class="btn btn-soft">QR Kod</a>
+      <a href="tel:155" class="btn btn-accent">Taksi Çağır</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ==================== SIPARIS NOTU CEKMECESI ==================== -->
+<div class="drawer-bg" id="drawerBg" onclick="toggleCart()"></div>
+<aside class="drawer" id="drawer">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;line-height:1">Sipariş Notu</h3>
+      <button type="button" class="btn btn-soft" onclick="toggleCart()" style="padding:8px 12px">Kapat</button>
+    </div>
+    <p style="font-size:0.9rem;color:var(--muted);font-weight:500;">Seçtiğiniz ürünleri masaya sipariş notu olarak kopyalayabilirsiniz.</p>
+  </div>
+
+  <div class="cart-list" id="cartList"></div>
+
+  <div>
+    <select id="tableNo" class="table-sel">
+      <option value="Teras Masa 1">Teras Masa 1</option>
+      <option value="Teras Masa 2">Teras Masa 2</option>
+      <option value="Teras Masa 3">Teras Masa 3</option>
+      <option value="Teras Masa 4">Teras Masa 4</option>
+      <option value="Okey Salonu Masa 1">Okey Salonu Masa 1</option>
+      <option value="Okey Salonu Masa 2">Okey Salonu Masa 2</option>
+      <option value="Okey Salonu Masa 3">Okey Salonu Masa 3</option>
+      <option value="Okey Salonu Masa 4">Okey Salonu Masa 4</option>
+    </select>
+    <button type="button" class="btn btn-primary" style="width:100%;font-size:1.05rem;padding:16px" onclick="copyOrder()">Listeyi Kopyala</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast">Bildirim Mesajı</div>
+
+<!-- ==================== JAVASCRIPT ==================== -->
+<script>
+/* ACILIS ANIMASYONU KONTROLU */
+function dismissPreloader(){
+  var el = document.getElementById("preloader");
+  if(el) el.classList.add("hide");
+}
+window.addEventListener("DOMContentLoaded", function(){ setTimeout(dismissPreloader, 1000); });
+window.addEventListener("load", function(){ setTimeout(dismissPreloader, 1000); });
+setTimeout(dismissPreloader, 1800);
+
+/* VERI TABANI (KATEGORILER VE URUNLER) */
+var CATEGORIES = [
+  {name:"Kendi Kahveni Oluştur", desc:"Damak tadına göre kahve bazını, sütünü ve aromasını seçerek özel kahveni tasarla", img:"https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=600&q=80"},
+  {name:"Sıcak Kahveler", desc:"Geleneksel Türk kahvesi, espresso, latte ve sıcak kahve çeşitleri", img:"https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=600&q=80"},
+  {name:"Soğuk Kahveler", desc:"Buzlu latte, frappe, cold brew ve ferahlatıcı kahveler", img:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80"},
+  {name:"Bitki Çayları", desc:"Ada çayı, elma çayı, kış çayı ve rahatlatıcı doğal çaylar", img:"https://images.unsplash.com/photo-1597481499750-3e6b22637e12?auto=format&fit=crop&w=600&q=80"},
+  {name:"Soğuk İçecekler", desc:"Ev yapımı limonata, buzlu çay, milkshake ve serinletici içecekler", img:"https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80"},
+  {name:"Aperatifler", desc:"Patates kızartması, soğan halkası, çıtır sepet ve kuruyemiş", img:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&q=80"},
+  {name:"Mokteyller", desc:"Alkolsüz özel karışım meyve kokteylleri ve aromalı içecekler", img:"https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=600&q=80"},
+  {name:"Kruvasanlar", desc:"Tereyağlı, çikolata dolgulu ve çilekli taze fırın kruvasanları", img:"https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80"},
+  {name:"Tatlılar", desc:"Limonlu, frambuazlı, San Sebastian cheesecake ve tatlılar", img:"https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=600&q=80"}
+];
+
+var MENU_ITEMS = [
+  /* SICAK KAHVELER */
+  {c:"Sıcak Kahveler", n:"Geleneksel Türk Kahvesi", pt:"100.00 ₺", d:"Bakır cezvede ağır pişirilmiş, lokum ve su eşliğinde."},
+  {c:"Sıcak Kahveler", n:"Espresso (Single/Double)", pt:"110.00 ₺", d:"Taze çekilmiş %100 Arabica çekirdeklerinden yoğun kahve shot."},
+  {c:"Sıcak Kahveler", n:"Sıcak Americano", pt:"130.00 ₺", d:"Sıcak su ile inceltilmiş yoğun espresso lezzeti."},
+  {c:"Sıcak Kahveler", n:"Caffè Latte", pt:"140.00 ₺", d:"Tek shot espresso üzerine kadifemsi sıcak süt kreması."},
+  {c:"Sıcak Kahveler", n:"Karamel Macchiato", pt:"155.00 ₺", d:"Sıcak süt, espresso, vanilya şurubu ve karamel sos."},
+  
+  /* SOGUK KAHVELER */
+  {c:"Soğuk Kahveler", n:"Ice Americano", pt:"140.00 ₺", d:"Buz küpleri eşliğinde serinletici sade espresso."},
+  {c:"Soğuk Kahveler", n:"Ice Latte", pt:"150.00 ₺", d:"Buz, soğuk süt ve espresso uyumu."},
+  {c:"Soğuk Kahveler", n:"Ice Karamel Latte", pt:"165.00 ₺", d:"Soğuk süt, buz, espresso ve tatlı karamel aroması."},
+  {c:"Soğuk Kahveler", n:"Cold Brew", pt:"160.00 ₺", d:"12 saat soğuk suda demlenmiş, asiditesi düşük yumuşak kahve."},
+  {c:"Soğuk Kahveler", n:"Frappe", pt:"170.00 ₺", d:"Özel kahve karışımı, süt ve buzun blenderdan geçirilmiş hali."},
+
+  /* BITKI CAYLARI */
+  {c:"Bitki Çayları", n:"Ada Çayı", pt:"120.00 ₺", d:"Taze ada çayı yapraklarıyla hazırlanan rahatlatıcı bitki çayı."},
+  {c:"Bitki Çayları", n:"Elma Çayı", pt:"120.00 ₺", d:"Kurutulmuş elma dilimleri ve tarçın çubuğu ile ferahlatıcı lezzet."},
+  {c:"Bitki Çayları", n:"Yeşil Çay", pt:"120.00 ₺", d:"Antioksidan kaynağı, limon dilimi eşliğinde yeşil çay."},
+  {c:"Bitki Çayları", n:"Ihlamur", pt:"120.00 ₺", d:"Soğuk günlerin vazgeçilmezi, ballı ve limonlu taze ıhlamur."},
+  {c:"Bitki Çayları", n:"Kış Çayı", pt:"130.00 ₺", d:"Zencefil, karanfil, tarçın ve turunçgillerin enerji veren karışımı."},
+  {c:"Bitki Çayları", n:"Nane Limon", pt:"120.00 ₺", d:"Taze nane yaprakları ve taze sıkım limonla kaynatılmış çay."},
+
+  /* SOGUK ICECEKLER */
+  {c:"Soğuk İçecekler", n:"Ev Yapımı Limonata", pt:"110.00 ₺", d:"Taze limon ve bahçe nanesi yapraklarıyla buz gibi limonata."},
+  {c:"Soğuk İçecekler", n:"Çilekli Limonata", pt:"125.00 ₺", d:"Taze çilek püresi ile tatlandırılmış ev yapımı limonata."},
+  {c:"Soğuk İçecekler", n:"Milkshake (Çikolata/Çilek/Muz)", pt:"160.00 ₺", d:"Süt, dondurma ve özel soslarla hazırlanan soğuk içecek."},
+  {c:"Soğuk İçecekler", n:"Buzlu Çay (Şeftali/Limon)", pt:"90.00 ₺", d:"Ferahlatıcı, buz gibi soğuk çay."},
 
   /* APERATIFLER */
   {c:"Aperatifler", n:"Pera Çıtır Sepet", pt:"280.00 ₺", d:"Baharatlı patates, soğan halkası, sosis, çıtır tavuk ve dip soslar."},
@@ -596,12 +454,14 @@ function renderBigCategories() {
   var html = "";
   for (var i = 0; i < CATEGORIES.length; i++) {
     var cat = CATEGORIES[i];
-    var count = MENU_ITEMS.filter(function(x) { return x.c === cat.name; }).length;
+    var isCustom = (cat.name === "Kendi Kahveni Oluştur");
+    var count = isCustom ? "Özel Atölye" : MENU_ITEMS.filter(function(x) { return x.c === cat.name; }).length + " Çeşit";
+    
     html += '<button type="button" class="big-cat-card" onclick="openSingleCategory(' + i + ')">'
-      + '<div class="big-cat-img"><img src="' + cat.img + '" alt="' + cat.name + '"><span class="big-cat-badge">' + count + ' Çeşit</span></div>'
+      + '<div class="big-cat-img"><img src="' + cat.img + '" alt="' + cat.name + '"><span class="big-cat-badge">' + count + '</span></div>'
       + '<div class="big-cat-body">'
       + '<div><h3 class="big-cat-name">' + cat.name + '</h3><p class="big-cat-desc">' + cat.desc + '</p></div>'
-      + '<div class="big-cat-go">İncele ve Fiyatları Gör →</div>'
+      + '<div class="big-cat-go">İçeriği Aç ve İncele →</div>'
       + '</div></button>';
   }
   document.getElementById("bigCatGrid").innerHTML = html;
@@ -611,65 +471,57 @@ function openSingleCategory(idx) {
   var catObj = CATEGORIES[idx];
   document.getElementById("categoriesScreen").classList.add("hidden-screen");
   document.getElementById("productsScreen").classList.remove("hidden-screen");
-  
   document.getElementById("currentCatTitle").textContent = catObj.name;
-  var items = MENU_ITEMS.filter(function(it) { return it.c === catObj.name; });
-  document.getElementById("currentCatCount").textContent = items.length + " ürün";
   
-  var html = "";
-  for (var i = 0; i < items.length; i++) {
-    var it = items[i];
-    html += '<article class="p-card">'
-      + '<div class="p-body">'
-      + '<div><div class="p-top"><h3 class="p-name">' + it.n + '</h3><span class="p-price">' + it.pt + '</span></div>'
-      + '<p class="p-desc">' + it.d + '</p></div>'
-      + '<div class="p-foot"><span class="p-tag">' + it.c + '</span>'
-      + '<button type="button" class="add-btn" onclick="addToCart(\'' + it.n.replace(/'/g, "\\'") + '\')">+ Siparişe Ekle</button></div>'
-      + '</div></article>';
+  if(catObj.name === "Kendi Kahveni Oluştur") {
+    document.getElementById("currentCatCount").textContent = "Özel Kahve Atölyesi";
+    document.getElementById("productsGrid").innerHTML = '<div id="craftContainer" style="grid-column: 1 / -1;"></div>';
+    renderCraft();
+  } else {
+    var items = MENU_ITEMS.filter(function(it) { return it.c === catObj.name; });
+    document.getElementById("currentCatCount").textContent = items.length + " ürün listeleniyor";
+    var html = "";
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      html += '<article class="p-card">'
+        + '<div class="p-body">'
+        + '<div><div class="p-top"><h3 class="p-name">' + it.n + '</h3><span class="p-price">' + it.pt + '</span></div>'
+        + '<p class="p-desc">' + it.d + '</p></div>'
+        + '<div class="p-foot"><span class="p-tag">' + it.c + '</span>'
+        + '<button type="button" class="add-btn" onclick="addToCart(\'' + it.n.replace(/'/g, "\\'") + '\')">+ Siparişe Ekle</button></div>'
+        + '</div></article>';
+    }
+    document.getElementById("productsGrid").innerHTML = html;
   }
-  document.getElementById("productsGrid").innerHTML = html;
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-/* BARISTA ATOLYESI */
-var BASES = ["Latte", "Americano", "Filtre Kahve", "Espresso"];
-var MILKS = ["Normal Süt", "Laktozsuz", "Yulaf Sütü", "Sütsüz"];
-var SYRUPS = ["Sade", "Karamel", "Vanilya", "Fındık"];
+/* BARISTA ATOLYESI (Kendi Kahveni Oluştur Sekmesi Icin) */
+var BASES = ["Latte", "Americano", "Filtre Kahve", "Espresso", "Frappe"];
+var MILKS = ["Normal Süt", "Laktozsuz", "Yulaf Sütü", "Badem Sütü", "Sütsüz"];
+var SYRUPS = ["Sade", "Karamel", "Vanilya", "Fındık", "Beyaz Çikolata"];
 var selBase = BASES[0], selMilk = MILKS[0], selSyrup = SYRUPS[0];
 
 function renderCraft() {
-  document.getElementById("baseChips").innerHTML = BASES.map(function(b) {
-    return '<button type="button" class="chip' + (b === selBase ? ' sel' : '') + '" onclick="selBase=\'' + b + '\';renderCraft()">' + b + '</button>';
-  }).join("");
-  document.getElementById("milkChips").innerHTML = MILKS.map(function(m) {
-    return '<button type="button" class="chip' + (m === selMilk ? ' sel' : '') + '" onclick="selMilk=\'' + m + '\';renderCraft()">' + m + '</button>';
-  }).join("");
-  document.getElementById("syrupChips").innerHTML = SYRUPS.map(function(s) {
-    return '<button type="button" class="chip' + (s === selSyrup ? ' sel' : '') + '" onclick="selSyrup=\'' + s + '\';renderCraft()">' + s + '</button>';
-  }).join("");
-  document.getElementById("customTitle").textContent = selBase + " • " + selMilk + " • " + selSyrup;
+  var container = document.getElementById("craftContainer");
+  if(!container) return;
+  var bHtml = BASES.map(function(b){ return '<button type="button" class="chip'+(b===selBase?' sel':'')+'" onclick="selBase=\''+b+'\';renderCraft()">'+b+'</button>'; }).join("");
+  var mHtml = MILKS.map(function(m){ return '<button type="button" class="chip'+(m===selMilk?' sel':'')+'" onclick="selMilk=\''+m+'\';renderCraft()">'+m+'</button>'; }).join("");
+  var sHtml = SYRUPS.map(function(s){ return '<button type="button" class="chip'+(s===selSyrup?' sel':'')+'" onclick="selSyrup=\''+s+'\';renderCraft()">'+s+'</button>'; }).join("");
+  
+  container.innerHTML = '<div class="craft-panel">'
+    + '<h3 style="font-family:\'Cormorant Garamond\',serif;font-size:2rem;font-weight:800;color:var(--ink);margin-bottom:8px;">Kendi Kahveni Oluştur</h3>'
+    + '<p style="color:var(--muted);font-size:1rem;font-weight:500;margin-bottom:28px;">Kahve bazını, sütünü ve aromasını seçerek kendi özel tarifini sipariş notuna ekle.</p>'
+    + '<div style="margin-bottom:16px"><span class="opt-label">1. Kahve Bazı</span><div class="chip-row">' + bHtml + '</div></div>'
+    + '<div style="margin-bottom:16px"><span class="opt-label">2. Süt Tercihi</span><div class="chip-row">' + mHtml + '</div></div>'
+    + '<div style="margin-bottom:16px"><span class="opt-label">3. Aroma Dokunuşu</span><div class="chip-row">' + sHtml + '</div></div>'
+    + '<div class="craft-box">'
+    + '<div><div style="font-size:0.75rem;color:var(--primary-dark);font-weight:800;letter-spacing:1px;">ÖZEL SEÇİMİN:</div>'
+    + '<div style="font-weight:800;font-size:1.1rem;color:var(--ink);margin-top:2px;">' + selBase + ' • ' + selMilk + ' • ' + selSyrup + '</div></div>'
+    + '<button type="button" class="btn btn-primary" onclick="addCustomCoffee()">+ Siparişe Ekle</button>'
+    + '</div></div>';
 }
-function addCustomCoffee() { addToCart("Özel Tasarım: " + selBase + " (" + selMilk + ", " + selSyrup + ")"); }
-
-/* OKEY YAZBOZ (SKOR TABLOSU) */
-var players = [ {name: "1. Oyuncu", score: 0}, {name: "2. Oyuncu", score: 0}, {name: "3. Oyuncu", score: 0}, {name: "4. Oyuncu", score: 0} ];
-try { var saved = JSON.parse(localStorage.getItem("pera_okey_v2")); if (saved && saved.length === 4) players = saved; } catch (e) {}
-
-function renderOkey() {
-  var html = "";
-  for (var i = 0; i < players.length; i++) {
-    html += '<div class="player-card">'
-      + '<input type="text" value="' + players[i].name + '" onchange="players[' + i + '].name=this.value;saveOkey()">'
-      + '<div class="score-line"><span class="score-num">' + players[i].score + '</span>'
-      + '<div><button type="button" class="s-btn" onclick="chgScore(' + i + ',-1)">-1</button> '
-      + '<button type="button" class="s-btn" onclick="chgScore(' + i + ',1)">+1</button> '
-      + '<button type="button" class="s-btn" onclick="chgScore(' + i + ',2)">+2</button></div></div></div>';
-  }
-  document.getElementById("okeyPlayers").innerHTML = html;
-}
-function chgScore(i, d) { players[i].score += d; saveOkey(); renderOkey(); }
-function saveOkey() { try { localStorage.setItem("pera_okey_v2", JSON.stringify(players)); } catch (e) {} }
-function resetOkey() { for (var i = 0; i < players.length; i++) players[i].score = 0; saveOkey(); renderOkey(); showToast("Tüm skorlar sıfırlandı!"); }
+function addCustomCoffee() { addToCart("Özel Atölye: " + selBase + " (" + selMilk + ", " + selSyrup + ")"); }
 
 /* SIPARIS NOTU CEKMECESI */
 var cart = [];
@@ -686,7 +538,7 @@ function updateCartUI() {
   for (var i = 0; i < cart.length; i++) {
     totalQty += cart[i].qty;
     html += '<div class="cart-item"><div><strong style="color:var(--ink);font-size:0.95rem;display:block;margin-bottom:2px">' + cart[i].name + '</strong>'
-      + '<span style="font-size:0.8rem;color:var(--primary);font-weight:700">Miktar: ' + cart[i].qty + '</span></div>'
+      + '<span style="font-size:0.8rem;color:var(--primary);font-weight:800">Miktar: ' + cart[i].qty + '</span></div>'
       + '<button type="button" class="s-btn" style="border:none;background:#fce9e2;color:#c45d3c" onclick="removeCart(' + i + ')">X</button></div>';
   }
   document.getElementById("cartCount").textContent = totalQty;
@@ -710,7 +562,7 @@ function showToast(msg) {
 }
 
 /* Baslangic Calistirmalari */
-renderCraft(); renderOkey(); updateCartUI();
+updateCartUI();
 </script>
 </body>
 </html>
