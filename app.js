@@ -283,3 +283,4 @@ initTables();
 updateCartUI();
 window.addEventListener("load", () => setTimeout(dismissPreloader, 750));
 setTimeout(dismissPreloader, 1500);
+
