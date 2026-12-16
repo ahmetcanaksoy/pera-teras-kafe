@@ -261,6 +261,8 @@ function initSwipe() {
   window.addEventListener("mousemove", e => onMove(e.clientX, e.clientY));
   window.addEventListener("mouseup", onEnd);
 }
+const heroVideo = document.querySelector(".hero-video");
+if (heroVideo) heroVideo.playbackRate = 0.8;
 
 initTheme();
 initSwipe();
