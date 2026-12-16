@@ -2,6 +2,8 @@ let currentPage = 0;
 let isFlipping = false;
 let soundEnabled = true;
 let audioCtx = null;
+let pageCache = [];
+let imagesPreloaded = false;
 
 function initTheme() {
   const saved = localStorage.getItem("pera_theme_v2");
@@ -34,7 +36,7 @@ function playPageFlipSound() {
     if (!audioCtx) audioCtx = new AudioContextClass();
     if (audioCtx.state === "suspended") audioCtx.resume();
 
-    const duration = 0.28;
+    const duration = 0.24;
     const sampleRate = audioCtx.sampleRate;
     const bufferSize = Math.floor(sampleRate * duration);
     const buffer = audioCtx.createBuffer(1, bufferSize, sampleRate);
@@ -53,12 +55,12 @@ function playPageFlipSound() {
     filter.Q.value = 1.4;
     const now = audioCtx.currentTime;
     filter.frequency.setValueAtTime(750, now);
-    filter.frequency.exponentialRampToValueAtTime(2400, now + 0.11);
+    filter.frequency.exponentialRampToValueAtTime(2200, now + 0.1);
     filter.frequency.exponentialRampToValueAtTime(600, now + duration);
 
     const gain = audioCtx.createGain();
     gain.gain.setValueAtTime(0.001, now);
-    gain.gain.linearRampToValueAtTime(0.24, now + 0.05);
+    gain.gain.linearRampToValueAtTime(0.22, now + 0.04);
     gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
 
     noise.connect(filter);
@@ -80,11 +82,24 @@ function showHome() {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+function preloadAllImages() {
+  if (imagesPreloaded) return;
+  imagesPreloaded = true;
+  const urls = new Set();
+  CATEGORIES.forEach(c => urls.add(c.img));
+  PRODUCTS.forEach(p => urls.add(p.img));
+  urls.forEach(src => {
+    const img = new Image();
+    img.src = src;
+  });
+}
+
 function buildPageHTML(pageIdx) {
+  if (pageCache[pageIdx]) return pageCache[pageIdx];
   const cat = CATEGORIES[pageIdx];
   const banner = `
     <div class="page-banner">
-      <img src="${cat.img}" alt="${cat.name}" draggable="false">
+      <img src="${cat.img}" alt="${cat.name}" draggable="false" decoding="async">
       <div class="page-banner-overlay">
         <span class="page-banner-sub">${cat.sub}</span>
         <h2 class="page-banner-title">${cat.name}</h2>
@@ -95,7 +110,7 @@ function buildPageHTML(pageIdx) {
   const items = PRODUCTS.filter(p => p.cat === cat.id);
   const rows = items.map(item => `
     <div class="menu-row">
-      <img src="${item.img}" alt="${item.name}" class="menu-thumb" loading="lazy" draggable="false">
+      <img src="${item.img}" alt="${item.name}" class="menu-thumb" draggable="false" decoding="async">
       <div class="menu-info">
         <div class="menu-top">
           <span class="menu-name">${item.name}</span>
@@ -106,8 +121,9 @@ function buildPageHTML(pageIdx) {
     </div>
   `).join("");
 
-  const hint = `<div class="swipe-hint">← Sayfayı çevirmek için kaydırın →</div>`;
-  return banner + `<div class="menu-rows">${rows}</div>` + hint;
+  const html = banner + `<div class="menu-rows">${rows}</div><div class="swipe-hint">← Sayfayı çevirmek için kaydırın →</div>`;
+  pageCache[pageIdx] = html;
+  return html;
 }
 
 function resetLayers() {
@@ -115,25 +131,19 @@ function resetLayers() {
   const underEl = document.getElementById("bookUnder");
   const shadowEl = document.getElementById("underShadow");
   const glareEl = document.getElementById("pageGlare");
-  const curlEl = document.getElementById("pageCurl");
 
   topEl.classList.remove("animating", "dragging");
   underEl.classList.remove("animating");
   topEl.style.transform = "";
-  topEl.style.borderRadius = "";
-  topEl.style.boxShadow = "";
+  topEl.style.opacity = "";
   glareEl.style.opacity = "0";
-  glareEl.style.backgroundPosition = "100% 0";
   shadowEl.style.opacity = "0";
-  if (curlEl) {
-    curlEl.style.width = "";
-    curlEl.style.height = "";
-  }
   underEl.classList.add("hidden");
 }
 
 function openBook(pageIdx) {
   playPageFlipSound();
+  preloadAllImages();
   currentPage = pageIdx || 0;
   document.getElementById("homeScreen").classList.add("hidden");
   document.getElementById("bookScreen").classList.remove("hidden");
@@ -168,32 +178,15 @@ function applyFold(progress) {
   const topEl = document.getElementById("bookTop");
   const shadowEl = document.getElementById("underShadow");
   const glareEl = document.getElementById("pageGlare");
-  const curlEl = document.getElementById("pageCurl");
 
   const p = Math.max(0, Math.min(1, progress));
-  const curve = Math.sin(p * Math.PI);
-  const angleY = -102 * p;
-  const angleX = 5.5 * curve;
-  const angleZ = -3.2 * curve;
-  const skewY = -8.5 * curve;
-  const scaleX = 1 - 0.09 * curve;
-  const liftZ = 18 * curve;
-  const radiusTop = 22 + 54 * curve;
-  const radiusBottom = 22 + 26 * curve;
+  const angleY = -100 * p;
+  const opacity = p > 0.78 ? 1 - ((p - 0.78) / 0.22) * 0.85 : 1;
 
-  topEl.style.transform = `translateZ(${liftZ}px) rotateY(${angleY}deg) rotateX(${angleX}deg) rotateZ(${angleZ}deg) skewY(${skewY}deg) scaleX(${scaleX})`;
-  topEl.style.borderRadius = `6px ${radiusTop}px ${radiusBottom}px 6px`;
-  topEl.style.boxShadow = `inset 24px 0 32px -18px rgba(27, 29, 28, 0.22), ${-12 * curve}px ${18 * curve}px ${36 + 24 * curve}px rgba(0, 0, 0, ${0.14 + 0.24 * curve})`;
-
-  shadowEl.style.opacity = (1 - p) * 0.85;
-  glareEl.style.opacity = curve * 0.92;
-  glareEl.style.backgroundPosition = `${100 - p * 100}% 0`;
-
-  if (curlEl) {
-    const size = 34 + 34 * curve;
-    curlEl.style.width = `${size}px`;
-    curlEl.style.height = `${size}px`;
-  }
+  topEl.style.transform = `rotateY(${angleY}deg)`;
+  topEl.style.opacity = opacity;
+  shadowEl.style.opacity = (1 - p) * 0.75;
+  glareEl.style.opacity = Math.sin(p * Math.PI) * 0.65;
 }
 
 function goToPage(targetIdx) {
@@ -209,10 +202,14 @@ function goToPage(targetIdx) {
     document.getElementById("underContent").innerHTML = buildPageHTML(targetIdx);
     underEl.classList.remove("hidden");
     applyFold(0);
-    void topEl.offsetWidth;
-    topEl.classList.add("animating");
-    underEl.classList.add("animating");
-    applyFold(1);
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        topEl.classList.add("animating");
+        underEl.classList.add("animating");
+        applyFold(1);
+      });
+    });
 
     setTimeout(() => {
       currentPage = targetIdx;
@@ -221,16 +218,20 @@ function goToPage(targetIdx) {
       renderTabs();
       updateBookControls();
       isFlipping = false;
-    }, 590);
+    }, 400);
   } else {
     document.getElementById("underContent").innerHTML = buildPageHTML(currentPage);
     document.getElementById("topContent").innerHTML = buildPageHTML(targetIdx);
     underEl.classList.remove("hidden");
     applyFold(1);
-    void topEl.offsetWidth;
-    topEl.classList.add("animating");
-    underEl.classList.add("animating");
-    applyFold(0);
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        topEl.classList.add("animating");
+        underEl.classList.add("animating");
+        applyFold(0);
+      });
+    });
 
     setTimeout(() => {
       currentPage = targetIdx;
@@ -238,7 +239,7 @@ function goToPage(targetIdx) {
       renderTabs();
       updateBookControls();
       isFlipping = false;
-    }, 590);
+    }, 400);
   }
 }
 
@@ -261,6 +262,20 @@ function initSwipe() {
   let deltaX = 0;
   let isDown = false;
   let dragMode = null;
+  let rafId = null;
+  let pendingProgress = null;
+
+  function scheduleFold(progress) {
+    pendingProgress = progress;
+    if (rafId) return;
+    rafId = requestAnimationFrame(() => {
+      rafId = null;
+      if (pendingProgress !== null) {
+        applyFold(pendingProgress);
+        pendingProgress = null;
+      }
+    });
+  }
 
   function onStart(x, y, target) {
     if (isFlipping || target.closest("button")) return;
@@ -302,17 +317,19 @@ function initSwipe() {
     deltaX = dx;
     const width = Math.max(240, stage.offsetWidth * 0.72);
     if (dragMode === "next") {
-      const progress = Math.max(0, Math.min(1, -dx / width));
-      applyFold(progress);
+      scheduleFold(Math.max(0, Math.min(1, -dx / width)));
     } else if (dragMode === "prev") {
-      const progress = Math.max(0, Math.min(1, 1 - dx / width));
-      applyFold(progress);
+      scheduleFold(Math.max(0, Math.min(1, 1 - dx / width)));
     }
   }
 
   function onEnd() {
     if (!isDown) return;
     isDown = false;
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
     topEl.classList.remove("dragging");
 
     if (!dragMode) return;
@@ -334,13 +351,13 @@ function initSwipe() {
           renderTabs();
           updateBookControls();
           isFlipping = false;
-        }, 590);
+        }, 400);
       } else {
         applyFold(0);
         setTimeout(() => {
           resetLayers();
           isFlipping = false;
-        }, 590);
+        }, 400);
       }
     } else if (mode === "prev") {
       if (deltaX > 55) {
@@ -352,14 +369,14 @@ function initSwipe() {
           renderTabs();
           updateBookControls();
           isFlipping = false;
-        }, 590);
+        }, 400);
       } else {
         applyFold(1);
         setTimeout(() => {
           document.getElementById("topContent").innerHTML = buildPageHTML(currentPage);
           resetLayers();
           isFlipping = false;
-        }, 590);
+        }, 400);
       }
     }
   }
