@@ -5,7 +5,6 @@ let selectedBase = 0;
 let selectedMilk = 0;
 let selectedSyrup = 0;
 let toastTimer = null;
-let touchStartX = 0;
 
 function initTheme() {
   const saved = localStorage.getItem("pera_theme_v2");
@@ -72,7 +71,9 @@ function goToPage(targetIdx) {
   const pageEl = document.getElementById("bookPage");
   isFlipping = true;
 
-  pageEl.classList.remove("turn-in-next", "turn-in-prev", "turn-out-next", "turn-out-prev");
+  pageEl.style.transform = "";
+  pageEl.style.opacity = "";
+  pageEl.classList.remove("dragging", "spring-back", "turn-in-next", "turn-in-prev", "turn-out-next", "turn-out-prev");
   pageEl.classList.add(direction === "next" ? "turn-out-next" : "turn-out-prev");
 
   setTimeout(() => {
@@ -87,7 +88,7 @@ function goToPage(targetIdx) {
       pageEl.classList.remove("turn-in-next", "turn-in-prev");
       isFlipping = false;
     }, 420);
-  }, 320);
+  }, 300);
 }
 
 function nextPage() {
@@ -108,7 +109,7 @@ function renderPageContent() {
   const cat = CATEGORIES[currentPage];
   const banner = `
     <div class="page-banner">
-      <img src="${cat.img}" alt="${cat.name}">
+      <img src="${cat.img}" alt="${cat.name}" draggable="false">
       <div class="page-banner-overlay">
         <span class="page-banner-sub">${cat.sub}</span>
         <h2 class="page-banner-title">${cat.name}</h2>
@@ -116,8 +117,10 @@ function renderPageContent() {
     </div>
   `;
 
+  const hint = `<div class="swipe-hint">← Sayfayı çevirmek için kaydırın →</div>`;
+
   if (cat.isAtelier) {
-    document.getElementById("bookPage").innerHTML = banner + buildAtelierHTML();
+    document.getElementById("bookPage").innerHTML = banner + buildAtelierHTML() + hint;
     return;
   }
 
@@ -126,7 +129,7 @@ function renderPageContent() {
     const safeName = item.name.replace(/'/g, "\\'");
     return `
       <div class="menu-row">
-        <img src="${item.img}" alt="${item.name}" class="menu-thumb" loading="lazy">
+        <img src="${item.img}" alt="${item.name}" class="menu-thumb" loading="lazy" draggable="false">
         <div class="menu-info">
           <div class="menu-top">
             <span class="menu-name">${item.name}</span>
@@ -139,7 +142,7 @@ function renderPageContent() {
     `;
   }).join("");
 
-  document.getElementById("bookPage").innerHTML = banner + `<div class="menu-rows">${rows}</div>`;
+  document.getElementById("bookPage").innerHTML = banner + `<div class="menu-rows">${rows}</div>` + hint;
 }
 
 function buildAtelierHTML() {
@@ -308,21 +311,88 @@ function showToast(msg) {
   toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
 }
 
-const stage = document.getElementById("bookStage");
-if (stage) {
-  stage.addEventListener("touchstart", e => {
-    touchStartX = e.changedTouches[0].screenX;
-  }, { passive: true });
+function initSwipe() {
+  const stage = document.getElementById("bookStage");
+  const pageEl = document.getElementById("bookPage");
+  if (!stage || !pageEl) return;
 
-  stage.addEventListener("touchend", e => {
-    const diff = e.changedTouches[0].screenX - touchStartX;
-    if (diff < -55) nextPage();
-    if (diff > 55) prevPage();
-  }, { passive: true });
+  let startX = 0;
+  let startY = 0;
+  let deltaX = 0;
+  let isPointerDown = false;
+  let isHorizontal = false;
+
+  function onStart(x, y, target) {
+    if (isFlipping || target.closest("button")) return;
+    startX = x;
+    startY = y;
+    deltaX = 0;
+    isPointerDown = true;
+    isHorizontal = false;
+    pageEl.classList.remove("spring-back");
+  }
+
+  function onMove(x, y) {
+    if (!isPointerDown || isFlipping) return;
+    const dx = x - startX;
+    const dy = y - startY;
+
+    if (!isHorizontal) {
+      if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 10) {
+        isPointerDown = false;
+        return;
+      }
+      if (Math.abs(dx) > 10) {
+        isHorizontal = true;
+        pageEl.classList.add("dragging");
+      } else {
+        return;
+      }
+    }
+
+    deltaX = dx;
+    const atStart = currentPage === 0 && dx > 0;
+    const atEnd = currentPage === CATEGORIES.length - 1 && dx < 0;
+    const damp = (atStart || atEnd) ? 0.22 : 1;
+    const clamped = Math.max(-220, Math.min(220, dx * damp));
+    const angle = (clamped / 220) * 26;
+    const opacity = 1 - Math.min(0.28, Math.abs(clamped) / 650);
+
+    pageEl.style.transform = `translateX(${clamped * 0.25}px) rotateY(${angle}deg)`;
+    pageEl.style.opacity = opacity;
+  }
+
+  function onEnd() {
+    if (!isPointerDown) return;
+    isPointerDown = false;
+    pageEl.classList.remove("dragging");
+
+    if (!isHorizontal) return;
+
+    if (deltaX < -55 && currentPage < CATEGORIES.length - 1) {
+      nextPage();
+    } else if (deltaX > 55 && currentPage > 0) {
+      prevPage();
+    } else {
+      pageEl.classList.add("spring-back");
+      pageEl.style.transform = "";
+      pageEl.style.opacity = "";
+    }
+  }
+
+  stage.addEventListener("touchstart", e => onStart(e.touches[0].clientX, e.touches[0].clientY, e.target), { passive: true });
+  stage.addEventListener("touchmove", e => onMove(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+  stage.addEventListener("touchend", onEnd, { passive: true });
+  stage.addEventListener("touchcancel", onEnd, { passive: true });
+
+  stage.addEventListener("mousedown", e => onStart(e.clientX, e.clientY, e.target));
+  window.addEventListener("mousemove", e => onMove(e.clientX, e.clientY));
+  window.addEventListener("mouseup", onEnd);
 }
 
 initTheme();
 initTables();
 updateCartUI();
+initSwipe();
 window.addEventListener("load", () => setTimeout(dismissPreloader, 750));
 setTimeout(dismissPreloader, 1400);
