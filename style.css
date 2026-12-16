@@ -326,6 +326,13 @@ button {
   color: rgba(247, 244, 238, 0.86);
 }
 
+.micro-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s ease;
+}
+
 .micro-link:hover {
   color: #e6a882;
 }
@@ -410,7 +417,7 @@ button {
 
 .book-stage {
   position: relative;
-  perspective: 1800px;
+  perspective: 1250px;
   min-height: 520px;
   padding-right: 10px;
   touch-action: pan-y;
@@ -475,7 +482,7 @@ button {
   position: absolute;
   inset: 0;
   z-index: 5;
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.2) 55%, rgba(0, 0, 0, 0.04) 100%);
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.52) 0%, rgba(0, 0, 0, 0.18) 55%, rgba(0, 0, 0, 0.03) 100%);
   opacity: 0;
   pointer-events: none;
 }
@@ -483,10 +490,10 @@ button {
 .book-top {
   position: relative;
   z-index: 4;
-  transform-origin: left center;
+  transform-origin: 0% 62%;
   transform-style: preserve-3d;
   backface-visibility: hidden;
-  will-change: transform, border-radius;
+  will-change: transform, border-radius, box-shadow;
   cursor: grab;
 }
 
@@ -495,12 +502,12 @@ button {
 }
 
 .book-top.animating {
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.5s ease;
+  transition: transform 0.58s cubic-bezier(0.25, 0.85, 0.28, 1), border-radius 0.58s ease, box-shadow 0.58s ease;
 }
 
 .book-under.animating .under-shadow,
 .book-top.animating .page-glare {
-  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.58s ease, background-position 0.58s ease;
 }
 
 .page-glare {
@@ -509,7 +516,9 @@ button {
   z-index: 5;
   pointer-events: none;
   opacity: 0;
-  background: linear-gradient(100deg, transparent 15%, rgba(255, 255, 255, 0.24) 48%, rgba(0, 0, 0, 0.18) 80%, rgba(0, 0, 0, 0.34) 100%);
+  background: linear-gradient(108deg, transparent 20%, rgba(255, 255, 255, 0.34) 44%, rgba(0, 0, 0, 0.14) 54%, rgba(0, 0, 0, 0.36) 72%, transparent 92%);
+  background-size: 220% 100%;
+  background-position: 100% 0;
 }
 
 .page-curl-corner {
