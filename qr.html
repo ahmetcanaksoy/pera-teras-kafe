@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pera Teras | Masa QR Kodu</title>
+<title>Pera Teras | Özel QR Baskı Paneli</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
@@ -12,27 +12,63 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
   min-height: 100vh;
-  background: radial-gradient(circle at 20% 20%, rgba(184, 107, 67, 0.12), transparent 50%), #faf8f5;
+  background: radial-gradient(circle at 20% 20%, rgba(184, 107, 67, 0.14), transparent 50%), #f6f2ec;
   color: #1b1d1c;
   font-family: "Plus Jakarta Sans", sans-serif;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 20px;
   padding: 24px;
 }
-.qr-card {
+.panel {
+  width: 100%;
+  max-width: 420px;
   background: #ffffff;
-  border: 1px solid rgba(27, 29, 28, 0.1);
+  border: 1px solid rgba(27, 29, 28, 0.09);
+  border-radius: 20px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 12px 30px rgba(27, 29, 28, 0.06);
+}
+.panel label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #6e6a63;
+}
+.panel input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(27, 29, 28, 0.14);
+  background: #faf8f5;
+  color: #1b1d1c;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  outline: none;
+}
+.panel input:focus {
+  border-color: #b86b43;
+}
+.qr-card {
+  background: #fffdf9;
+  border: 1.5px solid rgba(184, 107, 67, 0.35);
   border-radius: 28px;
-  padding: 40px 30px;
+  padding: 40px 30px 34px;
   max-width: 420px;
   width: 100%;
   text-align: center;
-  box-shadow: 0 24px 60px rgba(27, 29, 28, 0.08);
+  box-shadow: 0 24px 60px rgba(27, 29, 28, 0.1);
 }
 .logo {
-  width: 82px;
-  height: 82px;
+  width: 84px;
+  height: 84px;
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid #b86b43;
@@ -40,17 +76,17 @@ body {
 }
 h1 {
   font-family: "Cormorant Garamond", serif;
-  font-size: 2.2rem;
+  font-size: 2.3rem;
   font-weight: 700;
   line-height: 1.05;
 }
 .sub {
   font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 2.4px;
+  letter-spacing: 2.6px;
   text-transform: uppercase;
   color: #b86b43;
-  margin: 6px 0 26px;
+  margin: 6px 0 24px;
 }
 .qr-frame {
   display: inline-flex;
@@ -64,83 +100,106 @@ h1 {
   min-width: 256px;
   min-height: 256px;
 }
-.url-pill {
-  display: block;
-  font-size: 0.8rem;
+.scan-note {
+  font-size: 0.84rem;
   font-weight: 600;
-  color: #6c6a65;
-  background: #f2eee8;
-  padding: 10px 14px;
-  border-radius: 12px;
-  margin-bottom: 24px;
-  word-break: break-all;
-  text-decoration: none;
+  color: #6e6a63;
+  margin-bottom: 6px;
+}
+.table-badge {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(184, 107, 67, 0.12);
+  color: #b86b43;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
 }
 .btns {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   justify-content: center;
+  margin-top: 22px;
 }
 .btn {
-  padding: 12px 18px;
+  padding: 12px 20px;
   border-radius: 999px;
   font-weight: 600;
   font-size: 0.84rem;
   cursor: pointer;
   border: none;
-  text-decoration: none;
-  transition: transform 0.2s ease, opacity 0.2s ease;
+  transition: transform 0.2s ease;
 }
 .btn:hover { transform: translateY(-2px); }
 .btn-dark { background: #1b1d1c; color: #faf8f5; }
 .btn-accent { background: #b86b43; color: #ffffff; }
-.btn-soft { background: #f2eee8; color: #1b1d1c; }
 @media print {
-  .btns { display: none !important; }
-  body { background: #ffffff; }
+  .panel, .btns { display: none !important; }
+  body { background: #ffffff; padding: 0; }
   .qr-card { box-shadow: none; border: 1.5px solid #1b1d1c; }
 }
 </style>
 </head>
 <body>
 
+<div class="panel">
+  <label for="urlInput">Menü Linki</label>
+  <input id="urlInput" type="text" value="https://ahmetcanaksoy.github.io/pera-teras-kafe/">
+  <label for="labelInput">Alt Etiket (İsteğe Bağlı)</label>
+  <input id="labelInput" type="text" placeholder="Örn: Teras • Dijital Menü" value="Dijital Menü">
+</div>
+
 <div class="qr-card">
   <img src="logo.png" alt="Pera Teras" class="logo" onerror="this.style.display='none'">
   <h1>Pera Teras</h1>
-  <div class="sub">Dijital Menü • Konya</div>
+  <div class="sub">Kafe &amp; Okey Salonu</div>
 
   <div class="qr-frame">
     <div id="qrcode"></div>
   </div>
 
-  <a href="https://ahmetcanaksoy.github.io/pera-teras-kafe/" target="_blank" rel="noopener" class="url-pill" id="qrLinkText">
-    https://ahmetcanaksoy.github.io/pera-teras-kafe/
-  </a>
+  <div class="scan-note">Menüyü görüntülemek için kameranızı okutun</div>
+  <div class="table-badge" id="badgeText">Dijital Menü</div>
 
   <div class="btns">
     <button type="button" class="btn btn-dark" onclick="downloadQR()">PNG İndir</button>
-    <button type="button" class="btn btn-accent" onclick="window.print()">Yazdır</button>
-    <a href="index.html" class="btn btn-soft">← Menüye Dön</a>
+    <button type="button" class="btn btn-accent" onclick="window.print()">Baskı Al / PDF</button>
   </div>
 </div>
 
 <script>
-const qrUrl = "https://ahmetcanaksoy.github.io/pera-teras-kafe/";
+const urlInput = document.getElementById("urlInput");
+const labelInput = document.getElementById("labelInput");
+const badgeText = document.getElementById("badgeText");
 const box = document.getElementById("qrcode");
 
-if (typeof QRCode !== "undefined") {
-  new QRCode(box, {
-    text: qrUrl,
-    width: 220,
-    height: 220,
-    colorDark: "#1b1d1c",
-    colorLight: "#ffffff",
-    correctLevel: QRCode.CorrectLevel.H
-  });
-} else {
-  box.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(qrUrl)}" alt="QR Menü">`;
+function generateQR() {
+  const link = urlInput.value.trim() || "https://ahmetcanaksoy.github.io/pera-teras-kafe/";
+  box.innerHTML = "";
+  if (typeof QRCode !== "undefined") {
+    new QRCode(box, {
+      text: link,
+      width: 220,
+      height: 220,
+      colorDark: "#1b1d1c",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.H
+    });
+  } else {
+    box.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(link)}" alt="QR Menü">`;
+  }
 }
+
+urlInput.addEventListener("input", generateQR);
+labelInput.addEventListener("input", () => {
+  const val = labelInput.value.trim();
+  badgeText.textContent = val;
+  badgeText.style.display = val ? "inline-block" : "none";
+});
 
 function downloadQR() {
   const canvas = document.querySelector("#qrcode canvas");
@@ -154,6 +213,8 @@ function downloadQR() {
   a.click();
   document.body.removeChild(a);
 }
+
+generateQR();
 </script>
 </body>
 </html>
