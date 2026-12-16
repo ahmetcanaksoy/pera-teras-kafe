@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
@@ -71,7 +71,15 @@
 
     <div class="book-stage" id="bookStage">
       <div class="book-spine"></div>
-      <div class="book-page" id="bookPage"></div>
+      <div class="book-page book-under hidden" id="bookUnder">
+        <div class="under-shadow" id="underShadow"></div>
+        <div id="underContent"></div>
+      </div>
+      <div class="book-page book-top" id="bookTop">
+        <div class="page-glare" id="pageGlare"></div>
+        <div id="topContent"></div>
+        <div class="page-curl-corner" id="pageCurl"></div>
+      </div>
     </div>
 
     <div class="book-controls">
@@ -89,7 +97,7 @@ window.addEventListener("DOMContentLoaded", function () {
   }, 900);
 });
 </script>
-<script src="data.js?v=6"></script>
-<script src="app.js?v=6"></script>
+<script src="data.js?v=7"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
