@@ -1,27 +1,4 @@
-const CONFIG = {
-  waNumber: "905000000000",
-  tables: [
-    "Teras Masa 1",
-    "Teras Masa 2",
-    "Teras Masa 3",
-    "Teras Masa 4",
-    "Teras Masa 5",
-    "Okey Masa 1",
-    "Okey Masa 2",
-    "Okey Masa 3",
-    "Okey Masa 4",
-    "Okey Masa 5"
-  ]
-};
-
 const CATEGORIES = [
-  {
-    id: "atelier",
-    name: "Kendi Kahveni Oluştur",
-    sub: "Barista Atölyesi",
-    img: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80",
-    isAtelier: true
-  },
   {
     id: "sicak-kahveler",
     name: "Sıcak Kahveler",
@@ -115,27 +92,3 @@ const PRODUCTS = [
   { cat: "aperatifler", name: "Patates Kızartması", price: 120, desc: "Özel baharat çeşnili çıtır patates.", img: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=300&q=80" },
   { cat: "aperatifler", name: "Lüks Karışık Kuruyemiş", price: 180, desc: "Taze kavrulmuş fındık, fıstık ve badem tabağı.", img: "https://images.unsplash.com/photo-1599599813761-800253a3e578?auto=format&fit=crop&w=300&q=80" }
 ];
-
-const ATELIER = {
-  bases: [
-    { name: "Latte", price: 140 },
-    { name: "Americano", price: 130 },
-    { name: "Ice Latte", price: 150 },
-    { name: "Flat White", price: 145 },
-    { name: "Frappe", price: 170 }
-  ],
-  milks: [
-    { name: "Normal Süt", price: 0 },
-    { name: "Laktozsuz Süt", price: 15 },
-    { name: "Yulaf Sütü", price: 25 },
-    { name: "Badem Sütü", price: 25 },
-    { name: "Sütsüz", price: 0 }
-  ],
-  syrups: [
-    { name: "Sade", price: 0 },
-    { name: "Karamel", price: 20 },
-    { name: "Vanilya", price: 20 },
-    { name: "Fındık", price: 20 },
-    { name: "Beyaz Çikolata", price: 25 }
-  ]
-};
