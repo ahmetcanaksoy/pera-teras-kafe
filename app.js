@@ -94,7 +94,7 @@ function openBook(pageIdx) {
 function renderTabs() {
   const html = CATEGORIES.map((cat, idx) => `
     <button type="button" class="cat-tab${idx === currentPage ? " active" : ""}" onclick="goToPage(${idx})">
-      \${cat.name}
+      ${cat.name}
     </button>
   `).join("");
   document.getElementById("catTabs").innerHTML = html;
@@ -142,7 +142,7 @@ function prevPage() {
 }
 
 function updateBookControls() {
-  document.getElementById("pageIndicator").textContent = `Sayfa ${currentPage + 1} /${CATEGORIES.length}`;
+  document.getElementById("pageIndicator").textContent = `Sayfa ${currentPage + 1} / ${CATEGORIES.length}`;
   document.getElementById("prevPageBtn").disabled = currentPage === 0;
   document.getElementById("nextPageBtn").disabled = currentPage === CATEGORIES.length - 1;
 }
@@ -153,4 +153,116 @@ function renderPageContent() {
     <div class="page-banner">
       <img src="${cat.img}" alt="${cat.name}" draggable="false">
       <div class="page-banner-overlay">
-        <span
+        <span class="page-banner-sub">${cat.sub}</span>
+        <h2 class="page-banner-title">${cat.name}</h2>
+      </div>
+    </div>
+  `;
+
+  const items = PRODUCTS.filter(p => p.cat === cat.id);
+  const rows = items.map(item => `
+    <div class="menu-row">
+      <img src="${item.img}" alt="${item.name}" class="menu-thumb" loading="lazy" draggable="false">
+      <div class="menu-info">
+        <div class="menu-top">
+          <span class="menu-name">${item.name}</span>
+          <span class="menu-price">${item.price} ₺</span>
+        </div>
+        <p class="menu-desc">${item.desc}</p>
+      </div>
+    </div>
+  `).join("");
+
+  const hint = `<div class="swipe-hint">← Sayfayı çevirmek için kaydırın →</div>`;
+  document.getElementById("bookPage").innerHTML = banner + `<div class="menu-rows">${rows}</div>` + hint;
+}
+
+function initSwipe() {
+  const stage = document.getElementById("bookStage");
+  const pageEl = document.getElementById("bookPage");
+  if (!stage || !pageEl) return;
+
+  let startX = 0;
+  let startY = 0;
+  let deltaX = 0;
+  let isPointerDown = false;
+  let isHorizontal = false;
+
+  function onStart(x, y, target) {
+    if (isFlipping || target.closest("button")) return;
+    startX = x;
+    startY = y;
+    deltaX = 0;
+    isPointerDown = true;
+    isHorizontal = false;
+    pageEl.classList.remove("spring-back");
+  }
+
+  function onMove(x, y) {
+    if (!isPointerDown || isFlipping) return;
+    const dx = x - startX;
+    const dy = y - startY;
+
+    if (!isHorizontal) {
+      if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 10) {
+        isPointerDown = false;
+        return;
+      }
+      if (Math.abs(dx) > 10) {
+        isHorizontal = true;
+        pageEl.classList.add("dragging");
+      } else {
+        return;
+      }
+    }
+
+    deltaX = dx;
+    const atStart = currentPage === 0 && dx > 0;
+    const atEnd = currentPage === CATEGORIES.length - 1 && dx < 0;
+    const damp = (atStart || atEnd) ? 0.2 : 1;
+    const clamped = Math.max(-240, Math.min(240, dx * damp));
+    const ratio = clamped / 240;
+    const angle = ratio * 36;
+    const skew = ratio * 6;
+    const scaleX = 1 - Math.abs(ratio) * 0.08;
+    const cornerRadius = 22 + Math.abs(ratio) * 34;
+    const opacity = 1 - Math.abs(ratio) * 0.25;
+
+    pageEl.style.transform = `translateX(${clamped * 0.22}px) rotateY(${angle}deg) skewY(${skew}deg) scaleX(${scaleX})`;
+    pageEl.style.borderRadius = `6px ${cornerRadius}px ${cornerRadius * 0.8}px 6px`;
+    pageEl.style.opacity = opacity;
+  }
+
+  function onEnd() {
+    if (!isPointerDown) return;
+    isPointerDown = false;
+    pageEl.classList.remove("dragging");
+
+    if (!isHorizontal) return;
+
+    if (deltaX < -55 && currentPage < CATEGORIES.length - 1) {
+      nextPage();
+    } else if (deltaX > 55 && currentPage > 0) {
+      prevPage();
+    } else {
+      pageEl.classList.add("spring-back");
+      pageEl.style.transform = "";
+      pageEl.style.borderRadius = "";
+      pageEl.style.opacity = "";
+    }
+  }
+
+  stage.addEventListener("touchstart", e => onStart(e.touches[0].clientX, e.touches[0].clientY, e.target), { passive: true });
+  stage.addEventListener("touchmove", e => onMove(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+  stage.addEventListener("touchend", onEnd, { passive: true });
+  stage.addEventListener("touchcancel", onEnd, { passive: true });
+
+  stage.addEventListener("mousedown", e => onStart(e.clientX, e.clientY, e.target));
+  window.addEventListener("mousemove", e => onMove(e.clientX, e.clientY));
+  window.addEventListener("mouseup", onEnd);
+}
+
+initTheme();
+initSwipe();
+window.addEventListener("load", () => setTimeout(dismissPreloader, 750));
+setTimeout(dismissPreloader, 1400);
