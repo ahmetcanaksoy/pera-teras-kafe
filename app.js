@@ -80,75 +80,8 @@ function showHome() {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-function openBook(pageIdx) {
-  playPageFlipSound();
-  currentPage = pageIdx || 0;
-  document.getElementById("homeScreen").classList.add("hidden");
-  document.getElementById("bookScreen").classList.remove("hidden");
-  renderTabs();
-  renderPageContent();
-  updateBookControls();
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function renderTabs() {
-  const html = CATEGORIES.map((cat, idx) => `
-    <button type="button" class="cat-tab${idx === currentPage ? " active" : ""}" onclick="goToPage(${idx})">
-      ${cat.name}
-    </button>
-  `).join("");
-  document.getElementById("catTabs").innerHTML = html;
-  const activeTab = document.querySelector(".cat-tab.active");
-  if (activeTab) {
-    activeTab.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-  }
-}
-
-function goToPage(targetIdx) {
-  if (isFlipping || targetIdx === currentPage || targetIdx < 0 || targetIdx >= CATEGORIES.length) return;
-  const direction = targetIdx > currentPage ? "next" : "prev";
-  const pageEl = document.getElementById("bookPage");
-  isFlipping = true;
-
-  playPageFlipSound();
-
-  pageEl.style.transform = "";
-  pageEl.style.opacity = "";
-  pageEl.style.borderRadius = "";
-  pageEl.classList.remove("dragging", "spring-back", "turn-in-next", "turn-in-prev", "turn-out-next", "turn-out-prev");
-  pageEl.classList.add(direction === "next" ? "turn-out-next" : "turn-out-prev");
-
-  setTimeout(() => {
-    currentPage = targetIdx;
-    renderTabs();
-    renderPageContent();
-    updateBookControls();
-    pageEl.classList.remove("turn-out-next", "turn-out-prev");
-    pageEl.classList.add(direction === "next" ? "turn-in-next" : "turn-in-prev");
-
-    setTimeout(() => {
-      pageEl.classList.remove("turn-in-next", "turn-in-prev");
-      isFlipping = false;
-    }, 460);
-  }, 360);
-}
-
-function nextPage() {
-  if (currentPage < CATEGORIES.length - 1) goToPage(currentPage + 1);
-}
-
-function prevPage() {
-  if (currentPage > 0) goToPage(currentPage - 1);
-}
-
-function updateBookControls() {
-  document.getElementById("pageIndicator").textContent = `Sayfa ${currentPage + 1} / ${CATEGORIES.length}`;
-  document.getElementById("prevPageBtn").disabled = currentPage === 0;
-  document.getElementById("nextPageBtn").disabled = currentPage === CATEGORIES.length - 1;
-}
-
-function renderPageContent() {
-  const cat = CATEGORIES[currentPage];
+function buildPageHTML(pageIdx) {
+  const cat = CATEGORIES[pageIdx];
   const banner = `
     <div class="page-banner">
       <img src="${cat.img}" alt="${cat.name}" draggable="false">
@@ -174,81 +107,237 @@ function renderPageContent() {
   `).join("");
 
   const hint = `<div class="swipe-hint">← Sayfayı çevirmek için kaydırın →</div>`;
-  document.getElementById("bookPage").innerHTML = banner + `<div class="menu-rows">${rows}</div>` + hint;
+  return banner + `<div class="menu-rows">${rows}</div>` + hint;
+}
+
+function resetLayers() {
+  const topEl = document.getElementById("bookTop");
+  const underEl = document.getElementById("bookUnder");
+  const shadowEl = document.getElementById("underShadow");
+  const glareEl = document.getElementById("pageGlare");
+
+  topEl.classList.remove("animating", "dragging");
+  underEl.classList.remove("animating");
+  topEl.style.transform = "";
+  topEl.style.borderRadius = "";
+  glareEl.style.opacity = "0";
+  shadowEl.style.opacity = "0";
+  underEl.classList.add("hidden");
+}
+
+function openBook(pageIdx) {
+  playPageFlipSound();
+  currentPage = pageIdx || 0;
+  document.getElementById("homeScreen").classList.add("hidden");
+  document.getElementById("bookScreen").classList.remove("hidden");
+  resetLayers();
+  document.getElementById("topContent").innerHTML = buildPageHTML(currentPage);
+  renderTabs();
+  updateBookControls();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderTabs() {
+  const html = CATEGORIES.map((cat, idx) => `
+    <button type="button" class="cat-tab${idx === currentPage ? " active" : ""}" onclick="goToPage(${idx})">
+      ${cat.name}
+    </button>
+  `).join("");
+  document.getElementById("catTabs").innerHTML = html;
+  const activeTab = document.querySelector(".cat-tab.active");
+  if (activeTab) {
+    activeTab.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  }
+}
+
+function updateBookControls() {
+  document.getElementById("pageIndicator").textContent = `Sayfa ${currentPage + 1} / ${CATEGORIES.length}`;
+  document.getElementById("prevPageBtn").disabled = currentPage === 0;
+  document.getElementById("nextPageBtn").disabled = currentPage === CATEGORIES.length - 1;
+  document.getElementById("pageCurl").style.opacity = currentPage === CATEGORIES.length - 1 ? "0" : "1";
+}
+
+function applyFold(progress) {
+  const topEl = document.getElementById("bookTop");
+  const shadowEl = document.getElementById("underShadow");
+  const glareEl = document.getElementById("pageGlare");
+
+  const p = Math.max(0, Math.min(1, progress));
+  const angle = -108 * p;
+  const skew = -6 * Math.sin(p * Math.PI);
+  const radius = 22 + 34 * Math.sin(p * Math.PI);
+
+  topEl.style.transform = `rotateY(${angle}deg) skewY(${skew}deg)`;
+  topEl.style.borderRadius = `6px ${radius}px ${radius * 0.85}px 6px`;
+  shadowEl.style.opacity = (1 - p) * 0.82;
+  glareEl.style.opacity = Math.sin(p * Math.PI) * 0.78;
+}
+
+function goToPage(targetIdx) {
+  if (isFlipping || targetIdx === currentPage || targetIdx < 0 || targetIdx >= CATEGORIES.length) return;
+  const direction = targetIdx > currentPage ? "next" : "prev";
+  const topEl = document.getElementById("bookTop");
+  const underEl = document.getElementById("bookUnder");
+  isFlipping = true;
+
+  playPageFlipSound();
+
+  if (direction === "next") {
+    document.getElementById("underContent").innerHTML = buildPageHTML(targetIdx);
+    underEl.classList.remove("hidden");
+    applyFold(0);
+    void topEl.offsetWidth;
+    topEl.classList.add("animating");
+    underEl.classList.add("animating");
+    applyFold(1);
+
+    setTimeout(() => {
+      currentPage = targetIdx;
+      document.getElementById("topContent").innerHTML = buildPageHTML(currentPage);
+      resetLayers();
+      renderTabs();
+      updateBookControls();
+      isFlipping = false;
+    }, 510);
+  } else {
+    document.getElementById("underContent").innerHTML = buildPageHTML(currentPage);
+    document.getElementById("topContent").innerHTML = buildPageHTML(targetIdx);
+    underEl.classList.remove("hidden");
+    applyFold(1);
+    void topEl.offsetWidth;
+    topEl.classList.add("animating");
+    underEl.classList.add("animating");
+    applyFold(0);
+
+    setTimeout(() => {
+      currentPage = targetIdx;
+      resetLayers();
+      renderTabs();
+      updateBookControls();
+      isFlipping = false;
+    }, 510);
+  }
+}
+
+function nextPage() {
+  if (currentPage < CATEGORIES.length - 1) goToPage(currentPage + 1);
+}
+
+function prevPage() {
+  if (currentPage > 0) goToPage(currentPage - 1);
 }
 
 function initSwipe() {
   const stage = document.getElementById("bookStage");
-  const pageEl = document.getElementById("bookPage");
-  if (!stage || !pageEl) return;
+  const topEl = document.getElementById("bookTop");
+  const underEl = document.getElementById("bookUnder");
+  if (!stage || !topEl || !underEl) return;
 
   let startX = 0;
   let startY = 0;
   let deltaX = 0;
-  let isPointerDown = false;
-  let isHorizontal = false;
+  let isDown = false;
+  let dragMode = null;
 
   function onStart(x, y, target) {
     if (isFlipping || target.closest("button")) return;
     startX = x;
     startY = y;
     deltaX = 0;
-    isPointerDown = true;
-    isHorizontal = false;
-    pageEl.classList.remove("spring-back");
+    isDown = true;
+    dragMode = null;
   }
 
   function onMove(x, y) {
-    if (!isPointerDown || isFlipping) return;
+    if (!isDown || isFlipping) return;
     const dx = x - startX;
     const dy = y - startY;
 
-    if (!isHorizontal) {
+    if (!dragMode) {
       if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 10) {
-        isPointerDown = false;
+        isDown = false;
         return;
       }
-      if (Math.abs(dx) > 10) {
-        isHorizontal = true;
-        pageEl.classList.add("dragging");
+      if (Math.abs(dx) < 10) return;
+
+      if (dx < 0 && currentPage < CATEGORIES.length - 1) {
+        dragMode = "next";
+        document.getElementById("underContent").innerHTML = buildPageHTML(currentPage + 1);
+        underEl.classList.remove("hidden");
+        topEl.classList.add("dragging");
+      } else if (dx > 0 && currentPage > 0) {
+        dragMode = "prev";
+        document.getElementById("underContent").innerHTML = buildPageHTML(currentPage);
+        document.getElementById("topContent").innerHTML = buildPageHTML(currentPage - 1);
+        underEl.classList.remove("hidden");
+        topEl.classList.add("dragging");
       } else {
         return;
       }
     }
 
     deltaX = dx;
-    const atStart = currentPage === 0 && dx > 0;
-    const atEnd = currentPage === CATEGORIES.length - 1 && dx < 0;
-    const damp = (atStart || atEnd) ? 0.2 : 1;
-    const clamped = Math.max(-240, Math.min(240, dx * damp));
-    const ratio = clamped / 240;
-    const angle = ratio * 36;
-    const skew = ratio * 6;
-    const scaleX = 1 - Math.abs(ratio) * 0.08;
-    const cornerRadius = 22 + Math.abs(ratio) * 34;
-    const opacity = 1 - Math.abs(ratio) * 0.25;
-
-    pageEl.style.transform = `translateX(${clamped * 0.22}px) rotateY(${angle}deg) skewY(${skew}deg) scaleX(${scaleX})`;
-    pageEl.style.borderRadius = `6px ${cornerRadius}px ${cornerRadius * 0.8}px 6px`;
-    pageEl.style.opacity = opacity;
+    const width = Math.max(240, stage.offsetWidth * 0.72);
+    if (dragMode === "next") {
+      const progress = Math.max(0, Math.min(1, -dx / width));
+      applyFold(progress);
+    } else if (dragMode === "prev") {
+      const progress = Math.max(0, Math.min(1, 1 - dx / width));
+      applyFold(progress);
+    }
   }
 
   function onEnd() {
-    if (!isPointerDown) return;
-    isPointerDown = false;
-    pageEl.classList.remove("dragging");
+    if (!isDown) return;
+    isDown = false;
+    topEl.classList.remove("dragging");
 
-    if (!isHorizontal) return;
+    if (!dragMode) return;
 
-    if (deltaX < -55 && currentPage < CATEGORIES.length - 1) {
-      nextPage();
-    } else if (deltaX > 55 && currentPage > 0) {
-      prevPage();
-    } else {
-      pageEl.classList.add("spring-back");
-      pageEl.style.transform = "";
-      pageEl.style.borderRadius = "";
-      pageEl.style.opacity = "";
+    const mode = dragMode;
+    dragMode = null;
+    isFlipping = true;
+    topEl.classList.add("animating");
+    underEl.classList.add("animating");
+
+    if (mode === "next") {
+      if (deltaX < -55) {
+        playPageFlipSound();
+        applyFold(1);
+        setTimeout(() => {
+          currentPage += 1;
+          document.getElementById("topContent").innerHTML = buildPageHTML(currentPage);
+          resetLayers();
+          renderTabs();
+          updateBookControls();
+          isFlipping = false;
+        }, 510);
+      } else {
+        applyFold(0);
+        setTimeout(() => {
+          resetLayers();
+          isFlipping = false;
+        }, 510);
+      }
+    } else if (mode === "prev") {
+      if (deltaX > 55) {
+        playPageFlipSound();
+        applyFold(0);
+        setTimeout(() => {
+          currentPage -= 1;
+          resetLayers();
+          renderTabs();
+          updateBookControls();
+          isFlipping = false;
+        }, 510);
+      } else {
+        applyFold(1);
+        setTimeout(() => {
+          document.getElementById("topContent").innerHTML = buildPageHTML(currentPage);
+          resetLayers();
+          isFlipping = false;
+        }, 510);
+      }
     }
   }
 
@@ -261,6 +350,7 @@ function initSwipe() {
   window.addEventListener("mousemove", e => onMove(e.clientX, e.clientY));
   window.addEventListener("mouseup", onEnd);
 }
+
 const heroVideo = document.querySelector(".hero-video");
 if (heroVideo) heroVideo.playbackRate = 0.8;
 
