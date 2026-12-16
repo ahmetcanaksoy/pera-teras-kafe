@@ -1,94 +1,95 @@
-const CATEGORIES = [
-  {
-    id: "sicak-kahveler",
-    name: "Sıcak Kahveler",
-    sub: "Espresso & Türk Kahvesi",
-    img: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: "soguk-kahveler",
-    name: "Soğuk Kahveler",
-    sub: "Buzlu & Cold Brew",
-    img: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: "bitki-caylari",
-    name: "Bitki Çayları",
-    sub: "Doğal Demleme",
-    img: "https://images.unsplash.com/photo-1597481499750-3e6b22637e12?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: "soguk-icecekler",
-    name: "Soğuk İçecekler",
-    sub: "Limonata & Milkshake",
-    img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: "mokteyller",
-    name: "Mokteyller",
-    sub: "Alkolsüz Özel Karışımlar",
-    img: "https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: "kruvasanlar",
-    name: "Kruvasanlar",
-    sub: "Fırından Taze",
-    img: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: "tatlilar",
-    name: "Tatlılar",
-    sub: "Cheesecake & İmza",
-    img: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: "aperatifler",
-    name: "Aperatifler",
-    sub: "Paylaşımlık Lezzetler",
-    img: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=80"
-  }
-];
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Pera Teras | Kafe &amp; Okey Salonu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
 
-const PRODUCTS = [
-  { cat: "sicak-kahveler", name: "Geleneksel Türk Kahvesi", price: 100, desc: "Bakır cezvede ağır pişirilmiş, lokum ve su eşliğinde.", img: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=300&q=80" },
-  { cat: "sicak-kahveler", name: "Espresso", price: 110, desc: "Taze çekilmiş %100 Arabica çekirdeklerinden yoğun shot.", img: "https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=300&q=80" },
-  { cat: "sicak-kahveler", name: "Sıcak Americano", price: 130, desc: "Sıcak su ile dengelenmiş çift shot espresso.", img: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=300&q=80" },
-  { cat: "sicak-kahveler", name: "Caffè Latte", price: 140, desc: "Espresso üzerine kadifemsi sıcak süt kreması.", img: "https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=300&q=80" },
-  { cat: "sicak-kahveler", name: "Karamel Macchiato", price: 155, desc: "Vanilya notaları, sıcak süt ve karamel sos dokunuşu.", img: "https://images.unsplash.com/photo-1485808191679-563ae7720693?auto=format&fit=crop&w=300&q=80" },
+<div class="preloader" id="preloader">
+  <div class="pre-inner">
+    <img src="logo.png" alt="Pera Teras" class="pre-logo" onerror="this.style.display='none'">
+    <div class="pre-title">PERA TERAS</div>
+    <div class="pre-line"><span></span></div>
+  </div>
+</div>
 
-  { cat: "soguk-kahveler", name: "Ice Americano", price: 140, desc: "Buz küpleriyle ferahlatıcı sade espresso.", img: "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=300&q=80" },
-  { cat: "soguk-kahveler", name: "Ice Latte", price: 150, desc: "Buz, soğuk süt ve taze espresso dengesi.", img: "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=300&q=80" },
-  { cat: "soguk-kahveler", name: "Ice Karamel Latte", price: 165, desc: "Soğuk süt, espresso ve tatlı karamel aroması.", img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=300&q=80" },
-  { cat: "soguk-kahveler", name: "Cold Brew", price: 160, desc: "12 saat soğuk demlenmiş düşük asiditeli yumuşak kahve.", img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=300&q=80" },
-  { cat: "soguk-kahveler", name: "Frappe", price: 170, desc: "Buz, süt ve kahvenin köpüklü soğuk yorumu.", img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=300&q=80" },
+<header class="top-bar">
+  <div class="wrap top-inner">
+    <button type="button" class="brand" onclick="showHome()">
+      <img src="logo.png" alt="Logo" onerror="this.style.display='none'">
+      <span class="brand-name">Pera Teras</span>
+    </button>
+    <div class="top-actions">
+      <button type="button" class="icon-btn" id="soundBtn" onclick="toggleSound()" aria-label="Sesi Aç/Kapat">
+        <span id="soundIcon">🔊</span>
+      </button>
+      <button type="button" class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Tema Değiştir">
+        <span id="themeIcon">☾</span>
+      </button>
+    </div>
+  </div>
+</header>
 
-  { cat: "bitki-caylari", name: "Ada Çayı", price: 120, desc: "Taze ada çayı yapraklarıyla demlenmiş rahatlatıcı çay.", img: "https://images.unsplash.com/photo-1597481499750-3e6b22637e12?auto=format&fit=crop&w=300&q=80" },
-  { cat: "bitki-caylari", name: "Elma Çayı", price: 120, desc: "Kurutulmuş elma dilimleri ve tarçın çubuğu ile.", img: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=300&q=80" },
-  { cat: "bitki-caylari", name: "Yeşil Çay", price: 120, desc: "Limon dilimi eşliğinde taze demlenmiş yeşil çay.", img: "https://images.unsplash.com/photo-1627435601361-ec25f5b1d0e5?auto=format&fit=crop&w=300&q=80" },
-  { cat: "bitki-caylari", name: "Ihlamur", price: 120, desc: "Bal ve limon eşliğinde klasik kış lezzeti.", img: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=300&q=80" },
-  { cat: "bitki-caylari", name: "Kış Çayı", price: 130, desc: "Zencefil, karanfil, tarçın ve turunçgil harmanı.", img: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=300&q=80" },
-  { cat: "bitki-caylari", name: "Nane Limon", price: 120, desc: "Taze nane yaprakları ve sıkılmış limonla.", img: "https://images.unsplash.com/photo-1597481499750-3e6b22637e12?auto=format&fit=crop&w=300&q=80" },
+<main id="homeScreen" class="screen hero-screen">
+  <video class="hero-video" autoplay muted loop playsinline poster="logo.png">
+    <source src="pera-video.mp4" type="video/mp4">
+  </video>
+  <div class="hero-video-overlay"></div>
+  <div class="wrap hero-content">
+    <div class="hero-badge">KONYA • TERAS &amp; LOUNGE</div>
+    <img src="logo.png" alt="Pera Teras" class="hero-emblem" onerror="this.style.display='none'">
+    <h1 class="hero-title">Sakin Teras,<br><span>Seçkin Tatlar</span></h1>
+    <p class="hero-sub">Taze çekilmiş kahveler, özel bitki çayları ve günlük tatlılarla masanızda zahmetsiz bir deneyim.</p>
+    <button type="button" class="primary-cta hero-cta" onclick="openBook(0)">
+      <span>Menüyü Aç</span>
+      <span class="cta-arrow">→</span>
+    </button>
+    <div class="hero-micro-links">
+      <a href="tel:155" class="micro-link">Taksi Çağır</a>
+      <span class="dot">•</span>
+      <a href="https://maps.google.com/?q=Pera+Teras+Okey+Salonu+Konya" target="_blank" rel="noopener" class="micro-link">Konum</a>
+      <span class="dot">•</span>
+      <a href="qr.html" class="micro-link">Masa QR</a>
+    </div>
+  </div>
+</main>
 
-  { cat: "soguk-icecekler", name: "Ev Yapımı Limonata", price: 110, desc: "Taze limon ve bahçe nanesi yapraklarıyla.", img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=300&q=80" },
-  { cat: "soguk-icecekler", name: "Çilekli Limonata", price: 125, desc: "Taze çilek püresiyle tatlandırılmış ev limonatası.", img: "https://images.unsplash.com/photo-1546171753-97d7676e4602?auto=format&fit=crop&w=300&q=80" },
-  { cat: "soguk-icecekler", name: "Milkshake", price: 160, desc: "Çikolata, çilek veya muz seçeneğiyle kremsi soğuk içecek.", img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=300&q=80" },
-  { cat: "soguk-icecekler", name: "Buzlu Çay", price: 90, desc: "Şeftali veya limon aromalı serinletici soğuk çay.", img: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=300&q=80" },
+<section id="bookScreen" class="screen page-screen hidden">
+  <div class="wrap">
+    <div class="book-top-nav">
+      <button type="button" class="back-btn" onclick="showHome()">← Giriş</button>
+      <div class="book-page-indicator" id="pageIndicator">Sayfa 1 / 8</div>
+    </div>
 
-  { cat: "mokteyller", name: "Tropikal Mango", price: 175, desc: "Mango püresi, taze limon ve ferah soda uyumu.", img: "https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=300&q=80" },
-  { cat: "mokteyller", name: "Mavi Lagün", price: 175, desc: "Narenciye notaları ve buzlu ferahlık.", img: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=300&q=80" },
-  { cat: "mokteyller", name: "Orman Meyveli Fizz", price: 180, desc: "Böğürtlen, ahududu ve taze nane yapraklarıyla.", img: "https://images.unsplash.com/photo-1546171753-97d7676e4602?auto=format&fit=crop&w=300&q=80" },
+    <div class="cat-tabs" id="catTabs"></div>
 
-  { cat: "kruvasanlar", name: "Sade Tereyağlı Kruvasan", price: 140, desc: "Katmanlı, dışı çıtır içi yumuşak taze fırın kruvasanı.", img: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=300&q=80" },
-  { cat: "kruvasanlar", name: "Belçika Çikolatalı Kruvasan", price: 175, desc: "Sıcak çikolata dolgulu, pudra şekeri dokunuşlu.", img: "https://images.unsplash.com/photo-1530610476181-d83430b64dcd?auto=format&fit=crop&w=300&q=80" },
-  { cat: "kruvasanlar", name: "Çilekli & Kremalı Kruvasan", price: 195, desc: "Pastacı kreması ve taze çilek dilimleriyle.", img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=300&q=80" },
+    <div class="book-stage" id="bookStage">
+      <div class="book-spine"></div>
+      <div class="book-page" id="bookPage"></div>
+    </div>
 
-  { cat: "tatlilar", name: "Limonlu Cheesecake", price: 250, desc: "Ferah limon soslu, kadifemsi kıvamda dilim.", img: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=300&q=80" },
-  { cat: "tatlilar", name: "Frambuazlı Cheesecake", price: 250, desc: "Yoğun frambuaz soslu imza cheesecake.", img: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=300&q=80" },
-  { cat: "tatlilar", name: "San Sebastian Cheesecake", price: 270, desc: "Karamelize üst yüzey, akışkan iç doku ve çikolata sos.", img: "https://images.unsplash.com/photo-1524351199678-941a58a3df50?auto=format&fit=crop&w=300&q=80" },
-  { cat: "tatlilar", name: "Fıstıklı Soğuk Baklava", price: 220, desc: "Bol sütlü, Antep fıstıklı ve çikolata rendeli.", img: "https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=300&q=80" },
+    <div class="book-controls">
+      <button type="button" class="book-nav-btn" id="prevPageBtn" onclick="prevPage()">← Önceki Sayfa</button>
+      <button type="button" class="book-nav-btn" id="nextPageBtn" onclick="nextPage()">Sonraki Sayfa →</button>
+    </div>
+  </div>
+</section>
 
-  { cat: "aperatifler", name: "Pera Çıtır Sepet", price: 280, desc: "Baharatlı patates, soğan halkası, sosis, tavuk ve dip soslar.", img: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=300&q=80" },
-  { cat: "aperatifler", name: "Çıtır Soğan Halkası", price: 140, desc: "8 adet altın sarısı soğan halkası ve barbekü sos.", img: "https://images.unsplash.com/photo-1639024471283-03518883512d?auto=format&fit=crop&w=300&q=80" },
-  { cat: "aperatifler", name: "Patates Kızartması", price: 120, desc: "Özel baharat çeşnili çıtır patates.", img: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=300&q=80" },
-  { cat: "aperatifler", name: "Lüks Karışık Kuruyemiş", price: 180, desc: "Taze kavrulmuş fındık, fıstık ve badem tabağı.", img: "https://images.unsplash.com/photo-1599599813761-800253a3e578?auto=format&fit=crop&w=300&q=80" }
-];
+<script>
+window.addEventListener("DOMContentLoaded", function () {
+  setTimeout(function () {
+    var p = document.getElementById("preloader");
+    if (p) p.classList.add("hide");
+  }, 900);
+});
+</script>
+<script src="data.js?v=5"></script>
+<script src="app.js?v=5"></script>
+</body>
+</html>
