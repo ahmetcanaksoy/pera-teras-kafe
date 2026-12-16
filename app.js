@@ -115,13 +115,20 @@ function resetLayers() {
   const underEl = document.getElementById("bookUnder");
   const shadowEl = document.getElementById("underShadow");
   const glareEl = document.getElementById("pageGlare");
+  const curlEl = document.getElementById("pageCurl");
 
   topEl.classList.remove("animating", "dragging");
   underEl.classList.remove("animating");
   topEl.style.transform = "";
   topEl.style.borderRadius = "";
+  topEl.style.boxShadow = "";
   glareEl.style.opacity = "0";
+  glareEl.style.backgroundPosition = "100% 0";
   shadowEl.style.opacity = "0";
+  if (curlEl) {
+    curlEl.style.width = "";
+    curlEl.style.height = "";
+  }
   underEl.classList.add("hidden");
 }
 
@@ -161,16 +168,32 @@ function applyFold(progress) {
   const topEl = document.getElementById("bookTop");
   const shadowEl = document.getElementById("underShadow");
   const glareEl = document.getElementById("pageGlare");
+  const curlEl = document.getElementById("pageCurl");
 
   const p = Math.max(0, Math.min(1, progress));
-  const angle = -108 * p;
-  const skew = -6 * Math.sin(p * Math.PI);
-  const radius = 22 + 34 * Math.sin(p * Math.PI);
+  const curve = Math.sin(p * Math.PI);
+  const angleY = -102 * p;
+  const angleX = 5.5 * curve;
+  const angleZ = -3.2 * curve;
+  const skewY = -8.5 * curve;
+  const scaleX = 1 - 0.09 * curve;
+  const liftZ = 18 * curve;
+  const radiusTop = 22 + 54 * curve;
+  const radiusBottom = 22 + 26 * curve;
 
-  topEl.style.transform = `rotateY(${angle}deg) skewY(${skew}deg)`;
-  topEl.style.borderRadius = `6px ${radius}px ${radius * 0.85}px 6px`;
-  shadowEl.style.opacity = (1 - p) * 0.82;
-  glareEl.style.opacity = Math.sin(p * Math.PI) * 0.78;
+  topEl.style.transform = `translateZ(${liftZ}px) rotateY(${angleY}deg) rotateX(${angleX}deg) rotateZ(${angleZ}deg) skewY(${skewY}deg) scaleX(${scaleX})`;
+  topEl.style.borderRadius = `6px ${radiusTop}px ${radiusBottom}px 6px`;
+  topEl.style.boxShadow = `inset 24px 0 32px -18px rgba(27, 29, 28, 0.22), ${-12 * curve}px ${18 * curve}px ${36 + 24 * curve}px rgba(0, 0, 0, ${0.14 + 0.24 * curve})`;
+
+  shadowEl.style.opacity = (1 - p) * 0.85;
+  glareEl.style.opacity = curve * 0.92;
+  glareEl.style.backgroundPosition = `${100 - p * 100}% 0`;
+
+  if (curlEl) {
+    const size = 34 + 34 * curve;
+    curlEl.style.width = `${size}px`;
+    curlEl.style.height = `${size}px`;
+  }
 }
 
 function goToPage(targetIdx) {
@@ -198,7 +221,7 @@ function goToPage(targetIdx) {
       renderTabs();
       updateBookControls();
       isFlipping = false;
-    }, 510);
+    }, 590);
   } else {
     document.getElementById("underContent").innerHTML = buildPageHTML(currentPage);
     document.getElementById("topContent").innerHTML = buildPageHTML(targetIdx);
@@ -215,7 +238,7 @@ function goToPage(targetIdx) {
       renderTabs();
       updateBookControls();
       isFlipping = false;
-    }, 510);
+    }, 590);
   }
 }
 
@@ -311,13 +334,13 @@ function initSwipe() {
           renderTabs();
           updateBookControls();
           isFlipping = false;
-        }, 510);
+        }, 590);
       } else {
         applyFold(0);
         setTimeout(() => {
           resetLayers();
           isFlipping = false;
-        }, 510);
+        }, 590);
       }
     } else if (mode === "prev") {
       if (deltaX > 55) {
@@ -329,14 +352,14 @@ function initSwipe() {
           renderTabs();
           updateBookControls();
           isFlipping = false;
-        }, 510);
+        }, 590);
       } else {
         applyFold(1);
         setTimeout(() => {
           document.getElementById("topContent").innerHTML = buildPageHTML(currentPage);
           resetLayers();
           isFlipping = false;
-        }, 510);
+        }, 590);
       }
     }
   }
