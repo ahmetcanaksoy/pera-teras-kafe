@@ -1,8 +1,11 @@
 let cart = [];
+let currentPage = 0;
+let isFlipping = false;
 let selectedBase = 0;
 let selectedMilk = 0;
 let selectedSyrup = 0;
 let toastTimer = null;
+let touchStartX = 0;
 
 function initTheme() {
   const saved = localStorage.getItem("pera_theme_v2");
@@ -24,9 +27,7 @@ function toggleTheme() {
 }
 
 function initTables() {
-  const options = CONFIG.tables
-    .map(t => `<option value="${t}">${t}</option>`)
-    .join("");
+  const options = CONFIG.tables.map(t => `<option value="${t}">${t}</option>`).join("");
   document.getElementById("waiterTable").innerHTML = options;
   document.getElementById("orderTable").innerHTML = options;
 }
@@ -38,120 +39,152 @@ function dismissPreloader() {
 
 function showHome() {
   document.getElementById("homeScreen").classList.remove("hidden");
-  document.getElementById("categoriesScreen").classList.add("hidden");
-  document.getElementById("productsScreen").classList.add("hidden");
+  document.getElementById("bookScreen").classList.add("hidden");
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-function openCategories() {
+function openBook(pageIdx) {
+  currentPage = pageIdx || 0;
   document.getElementById("homeScreen").classList.add("hidden");
-  document.getElementById("productsScreen").classList.add("hidden");
-  document.getElementById("categoriesScreen").classList.remove("hidden");
-  renderCategories();
+  document.getElementById("bookScreen").classList.remove("hidden");
+  renderTabs();
+  renderPageContent();
+  updateBookControls();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-function renderCategories() {
-  const html = CATEGORIES.map((cat, index) => {
-    const delay = (index * 0.04).toFixed(2);
-    const featuredClass = cat.isAtelier ? " featured" : "";
-    return `
-      <button type="button" class="cat-card${featuredClass}" style="animation-delay:${delay}s" onclick="openCategory('${cat.id}')">
-        <img src="${cat.img}" alt="${cat.name}" class="cat-img" loading="lazy">
-        <div class="cat-overlay"></div>
-        <div class="cat-meta">
-          <div class="cat-sub">${cat.sub}</div>
-          <div class="cat-name">${cat.name}</div>
-        </div>
-      </button>
-    `;
-  }).join("");
-  document.getElementById("catGrid").innerHTML = html;
+function renderTabs() {
+  const html = CATEGORIES.map((cat, idx) => `
+    <button type="button" class="cat-tab${idx === currentPage ? " active" : ""}" onclick="goToPage(${idx})">
+      ${cat.name}
+    </button>
+  `).join("");
+  document.getElementById("catTabs").innerHTML = html;
+  const activeTab = document.querySelector(".cat-tab.active");
+  if (activeTab) {
+    activeTab.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  }
 }
 
-function openCategory(catId) {
-  const cat = CATEGORIES.find(c => c.id === catId);
-  if (!cat) return;
+function goToPage(targetIdx) {
+  if (isFlipping || targetIdx === currentPage || targetIdx < 0 || targetIdx >= CATEGORIES.length) return;
+  const direction = targetIdx > currentPage ? "next" : "prev";
+  const pageEl = document.getElementById("bookPage");
+  isFlipping = true;
 
-  document.getElementById("homeScreen").classList.add("hidden");
-  document.getElementById("categoriesScreen").classList.add("hidden");
-  document.getElementById("productsScreen").classList.remove("hidden");
-  document.getElementById("prodTitle").textContent = cat.name;
+  pageEl.classList.remove("turn-in-next", "turn-in-prev", "turn-out-next", "turn-out-prev");
+  pageEl.classList.add(direction === "next" ? "turn-out-next" : "turn-out-prev");
+
+  setTimeout(() => {
+    currentPage = targetIdx;
+    renderTabs();
+    renderPageContent();
+    updateBookControls();
+    pageEl.classList.remove("turn-out-next", "turn-out-prev");
+    pageEl.classList.add(direction === "next" ? "turn-in-next" : "turn-in-prev");
+
+    setTimeout(() => {
+      pageEl.classList.remove("turn-in-next", "turn-in-prev");
+      isFlipping = false;
+    }, 420);
+  }, 320);
+}
+
+function nextPage() {
+  if (currentPage < CATEGORIES.length - 1) goToPage(currentPage + 1);
+}
+
+function prevPage() {
+  if (currentPage > 0) goToPage(currentPage - 1);
+}
+
+function updateBookControls() {
+  document.getElementById("pageIndicator").textContent = `Sayfa ${currentPage + 1} / ${CATEGORIES.length}`;
+  document.getElementById("prevPageBtn").disabled = currentPage === 0;
+  document.getElementById("nextPageBtn").disabled = currentPage === CATEGORIES.length - 1;
+}
+
+function renderPageContent() {
+  const cat = CATEGORIES[currentPage];
+  const banner = `
+    <div class="page-banner">
+      <img src="${cat.img}" alt="${cat.name}">
+      <div class="page-banner-overlay">
+        <span class="page-banner-sub">${cat.sub}</span>
+        <h2 class="page-banner-title">${cat.name}</h2>
+      </div>
+    </div>
+  `;
 
   if (cat.isAtelier) {
-    document.getElementById("prodCount").textContent = "Kişiselleştirilmiş kahve";
-    renderAtelier();
-  } else {
-    const items = PRODUCTS.filter(p => p.cat === catId);
-    document.getElementById("prodCount").textContent = `${items.length} ürün`;
-    const html = items.map((item, idx) => {
-      const delay = (idx * 0.04).toFixed(2);
-      const safeName = item.name.replace(/'/g, "\\'");
-      return `
-        <article class="prod-card" style="animation-delay:${delay}s">
-          <img src="${item.img}" alt="${item.name}" class="prod-thumb" loading="lazy">
-          <div class="prod-info">
-            <div class="prod-top">
-              <div class="prod-name">${item.name}</div>
-              <div class="prod-price">${item.price} ₺</div>
-            </div>
-            <p class="prod-desc">${item.desc}</p>
-          </div>
-          <button type="button" class="prod-add" onclick="addToCart('${safeName}', ${item.price})" aria-label="Ekle">+</button>
-        </article>
-      `;
-    }).join("");
-    document.getElementById("prodList").innerHTML = html;
+    document.getElementById("bookPage").innerHTML = banner + buildAtelierHTML();
+    return;
   }
 
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  const items = PRODUCTS.filter(p => p.cat === cat.id);
+  const rows = items.map(item => {
+    const safeName = item.name.replace(/'/g, "\\'");
+    return `
+      <div class="menu-row">
+        <img src="${item.img}" alt="${item.name}" class="menu-thumb" loading="lazy">
+        <div class="menu-info">
+          <div class="menu-top">
+            <span class="menu-name">${item.name}</span>
+            <span class="menu-price">${item.price} ₺</span>
+          </div>
+          <p class="menu-desc">${item.desc}</p>
+        </div>
+        <button type="button" class="prod-add" onclick="addToCart('${safeName}', ${item.price})" aria-label="Ekle">+</button>
+      </div>
+    `;
+  }).join("");
+
+  document.getElementById("bookPage").innerHTML = banner + `<div class="menu-rows">${rows}</div>`;
 }
 
-function renderAtelier() {
+function buildAtelierHTML() {
   const base = ATELIER.bases[selectedBase];
   const milk = ATELIER.milks[selectedMilk];
   const syrup = ATELIER.syrups[selectedSyrup];
   const total = base.price + milk.price + syrup.price;
 
   const baseChips = ATELIER.bases.map((b, i) => `
-    <button type="button" class="chip${i === selectedBase ? " active" : ""}" onclick="selectedBase=${i};renderAtelier()">
+    <button type="button" class="chip${i === selectedBase ? " active" : ""}" onclick="selectedBase=${i};renderPageContent()">
       ${b.name} (${b.price} ₺)
     </button>
   `).join("");
 
   const milkChips = ATELIER.milks.map((m, i) => `
-    <button type="button" class="chip${i === selectedMilk ? " active" : ""}" onclick="selectedMilk=${i};renderAtelier()">
+    <button type="button" class="chip${i === selectedMilk ? " active" : ""}" onclick="selectedMilk=${i};renderPageContent()">
       ${m.name}${m.price ? ` (+${m.price} ₺)` : ""}
     </button>
   `).join("");
 
   const syrupChips = ATELIER.syrups.map((s, i) => `
-    <button type="button" class="chip${i === selectedSyrup ? " active" : ""}" onclick="selectedSyrup=${i};renderAtelier()">
+    <button type="button" class="chip${i === selectedSyrup ? " active" : ""}" onclick="selectedSyrup=${i};renderPageContent()">
       ${s.name}${s.price ? ` (+${s.price} ₺)` : ""}
     </button>
   `).join("");
 
-  document.getElementById("prodList").innerHTML = `
-    <div class="atelier-card" style="grid-column: 1 / -1">
-      <div class="atelier-group">
-        <span class="atelier-label">1. Kahve Bazı</span>
-        <div class="chip-wrap">${baseChips}</div>
+  return `
+    <div class="atelier-group">
+      <span class="atelier-label">1. Kahve Bazı</span>
+      <div class="chip-wrap">${baseChips}</div>
+    </div>
+    <div class="atelier-group">
+      <span class="atelier-label">2. Süt Tercihi</span>
+      <div class="chip-wrap">${milkChips}</div>
+    </div>
+    <div class="atelier-group">
+      <span class="atelier-label">3. Aroma</span>
+      <div class="chip-wrap">${syrupChips}</div>
+    </div>
+    <div class="atelier-summary">
+      <div>
+        <div class="atelier-preview">${base.name} • ${milk.name} • ${syrup.name}</div>
+        <div class="atelier-price">${total} ₺</div>
       </div>
-      <div class="atelier-group">
-        <span class="atelier-label">2. Süt Tercihi</span>
-        <div class="chip-wrap">${milkChips}</div>
-      </div>
-      <div class="atelier-group">
-        <span class="atelier-label">3. Aroma</span>
-        <div class="chip-wrap">${syrupChips}</div>
-      </div>
-      <div class="atelier-summary">
-        <div>
-          <div class="atelier-preview">${base.name} • ${milk.name} • ${syrup.name}</div>
-          <div class="atelier-price">${total} ₺</div>
-        </div>
-        <button type="button" class="primary-cta" onclick="addCustomCoffee()">Siparişe Ekle</button>
-      </div>
+      <button type="button" class="primary-cta" onclick="addCustomCoffee()">Siparişe Ekle</button>
     </div>
   `;
 }
@@ -161,8 +194,7 @@ function addCustomCoffee() {
   const milk = ATELIER.milks[selectedMilk];
   const syrup = ATELIER.syrups[selectedSyrup];
   const total = base.price + milk.price + syrup.price;
-  const label = `Özel ${base.name} (${milk.name}, ${syrup.name})`;
-  addToCart(label, total);
+  addToCart(`Özel ${base.name} (${milk.name}, ${syrup.name})`, total);
 }
 
 function addToCart(name, price) {
@@ -179,9 +211,7 @@ function addToCart(name, price) {
 
 function changeQty(index, delta) {
   cart[index].qty += delta;
-  if (cart[index].qty <= 0) {
-    cart.splice(index, 1);
-  }
+  if (cart[index].qty <= 0) cart.splice(index, 1);
   updateCartUI();
 }
 
@@ -259,7 +289,7 @@ function sendOrderWA() {
   }
   const table = document.getElementById("orderTable").value;
   let total = 0;
-  let lines = [`Pera Teras • ${table}`, ""];
+  const lines = [`Pera Teras • ${table}`, ""];
   cart.forEach(item => {
     const sub = item.price * item.qty;
     total += sub;
@@ -278,9 +308,21 @@ function showToast(msg) {
   toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
 }
 
+const stage = document.getElementById("bookStage");
+if (stage) {
+  stage.addEventListener("touchstart", e => {
+    touchStartX = e.changedTouches[0].screenX;
+  }, { passive: true });
+
+  stage.addEventListener("touchend", e => {
+    const diff = e.changedTouches[0].screenX - touchStartX;
+    if (diff < -55) nextPage();
+    if (diff > 55) prevPage();
+  }, { passive: true });
+}
+
 initTheme();
 initTables();
 updateCartUI();
 window.addEventListener("load", () => setTimeout(dismissPreloader, 750));
-setTimeout(dismissPreloader, 1500);
-
+setTimeout(dismissPreloader, 1400);
