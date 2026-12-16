@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -32,14 +32,17 @@
 </header>
 
 <main id="homeScreen" class="screen hero-screen">
-  <div class="hero-backdrop"></div>
+  <video class="hero-video" autoplay muted loop playsinline poster="logo.png">
+    <source src="pera-video.mp4" type="video/mp4">
+  </video>
+  <div class="hero-video-overlay"></div>
   <div class="wrap hero-content">
     <div class="hero-badge">KONYA • TERAS &amp; LOUNGE</div>
     <img src="logo.png" alt="Pera Teras" class="hero-emblem" onerror="this.style.display='none'">
     <h1 class="hero-title">Sakin Teras,<br><span>Seçkin Tatlar</span></h1>
     <p class="hero-sub">Taze çekilmiş kahveler, özel bitki çayları ve günlük tatlılarla masanızda zahmetsiz bir deneyim.</p>
-    <button type="button" class="primary-cta" onclick="openCategories()">
-      <span>Menüyü Keşfet</span>
+    <button type="button" class="primary-cta hero-cta" onclick="openBook(0)">
+      <span>Menüyü Aç</span>
       <span class="cta-arrow">→</span>
     </button>
     <div class="hero-micro-links">
@@ -52,29 +55,24 @@
   </div>
 </main>
 
-<section id="categoriesScreen" class="screen page-screen hidden">
+<section id="bookScreen" class="screen page-screen hidden">
   <div class="wrap">
-    <div class="page-head">
+    <div class="book-top-nav">
       <button type="button" class="back-btn" onclick="showHome()">← Giriş</button>
-      <div class="page-titles">
-        <h2>Menü</h2>
-        <p>Keşfetmek istediğiniz bölümü seçin</p>
-      </div>
+      <div class="book-page-indicator" id="pageIndicator">Sayfa 1 / 9</div>
     </div>
-    <div id="catGrid" class="cat-grid"></div>
-  </div>
-</section>
 
-<section id="productsScreen" class="screen page-screen hidden">
-  <div class="wrap">
-    <div class="page-head">
-      <button type="button" class="back-btn" onclick="openCategories()">← Kategoriler</button>
-      <div class="page-titles">
-        <h2 id="prodTitle">Kategori</h2>
-        <p id="prodCount">0 ürün</p>
-      </div>
+    <div class="cat-tabs" id="catTabs"></div>
+
+    <div class="book-stage" id="bookStage">
+      <div class="book-spine"></div>
+      <div class="book-page" id="bookPage"></div>
     </div>
-    <div id="prodList" class="prod-list"></div>
+
+    <div class="book-controls">
+      <button type="button" class="book-nav-btn" id="prevPageBtn" onclick="prevPage()">← Önceki Sayfa</button>
+      <button type="button" class="book-nav-btn" id="nextPageBtn" onclick="nextPage()">Sonraki Sayfa →</button>
+    </div>
   </div>
 </section>
 
@@ -139,7 +137,7 @@ window.addEventListener("DOMContentLoaded", function () {
   }, 900);
 });
 </script>
-<script src="data.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="data.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
