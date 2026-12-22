@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 
@@ -26,9 +26,6 @@
       <span class="brand-name">Pera Teras</span>
     </button>
     <div class="top-actions">
-      <button type="button" class="icon-btn" id="soundBtn" onclick="toggleSound()" aria-label="Sesi Aç/Kapat">
-        <span id="soundIcon">🔊</span>
-      </button>
       <button type="button" class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Tema Değiştir">
         <span id="themeIcon">☾</span>
       </button>
@@ -46,7 +43,7 @@
     <img src="logo.png" alt="Pera Teras" class="hero-emblem" onerror="this.style.display='none'">
     <h1 class="hero-title">Sakin Teras,<br><span>Seçkin Tatlar</span></h1>
     <p class="hero-sub">Taze çekilmiş kahveler, özel bitki çayları ve günlük tatlılarla masanızda zahmetsiz bir deneyim.</p>
-    <button type="button" class="primary-cta hero-cta" onclick="openBook(0)">
+    <button type="button" class="primary-cta hero-cta" onclick="openMenu()">
       <span>Menüyü Aç</span>
       <span class="cta-arrow">→</span>
     </button>
@@ -67,33 +64,15 @@
   </div>
 </main>
 
-<section id="bookScreen" class="screen page-screen hidden">
-  <div class="wrap">
-    <div class="book-top-nav">
+<section id="menuScreen" class="screen menu-screen hidden">
+  <div class="sticky-cats">
+    <div class="wrap sticky-cats-inner">
       <button type="button" class="back-btn" onclick="showHome()">← Giriş</button>
-      <div class="book-page-indicator" id="pageIndicator">Sayfa 1 / 8</div>
-    </div>
-
-    <div class="cat-tabs" id="catTabs"></div>
-
-    <div class="book-stage" id="bookStage">
-      <div class="book-spine"></div>
-      <div class="book-page book-under hidden" id="bookUnder">
-        <div class="under-shadow" id="underShadow"></div>
-        <div id="underContent"></div>
-      </div>
-      <div class="book-page book-top" id="bookTop">
-        <div class="page-glare" id="pageGlare"></div>
-        <div id="topContent"></div>
-        <div class="page-curl-corner" id="pageCurl"></div>
-      </div>
-    </div>
-
-    <div class="book-controls">
-      <button type="button" class="book-nav-btn" id="prevPageBtn" onclick="prevPage()">← Önceki Sayfa</button>
-      <button type="button" class="book-nav-btn" id="nextPageBtn" onclick="nextPage()">Sonraki Sayfa →</button>
+      <div class="cat-tabs" id="catTabs"></div>
     </div>
   </div>
+
+  <div class="wrap menu-sections" id="menuSections"></div>
 </section>
 
 <script>
@@ -104,7 +83,7 @@ window.addEventListener("DOMContentLoaded", function () {
   }, 900);
 });
 </script>
-<script src="data.js?v=9"></script>
-<script src="app.js?v=9"></script>
+<script src="data.js?v=11"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>
