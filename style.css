@@ -335,86 +335,162 @@ button {
   opacity: 0.45;
 }
 
-.menu-screen {
+.view-screen {
   min-height: 100vh;
-  padding-top: 64px;
-  padding-bottom: 64px;
+  padding: 84px 0 56px;
+  animation: fadeSlide 0.28s ease;
 }
 
-.sticky-cats {
-  position: sticky;
-  top: 64px;
-  z-index: 80;
-  background: var(--glass);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--border);
-  padding: 12px 0;
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.sticky-cats-inner {
+.view-nav {
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: space-between;
+  margin-bottom: 18px;
 }
 
 .back-btn {
-  flex-shrink: 0;
   background: var(--surface);
   border: 1px solid var(--border);
   color: var(--ink);
-  padding: 8px 14px;
+  padding: 9px 16px;
   border-radius: 999px;
-  font-size: 0.8rem;
+  font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
-  transition: border-color 0.2s ease;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
 .back-btn:hover {
   border-color: var(--accent);
+  transform: translateX(-2px);
 }
 
-.cat-tabs {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  flex: 1;
-}
-
-.cat-tabs::-webkit-scrollbar {
-  display: none;
-}
-
-.cat-tab {
-  flex-shrink: 0;
-  padding: 8px 15px;
+.view-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 6px 12px;
   border-radius: 999px;
+}
+
+.view-heading {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+  color: var(--ink);
+}
+
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+@media (max-width: 480px) {
+  .cat-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cat-card {
+  position: relative;
+  height: 148px;
+  border-radius: 20px;
+  overflow: hidden;
   border: 1px solid var(--border);
   background: var(--surface);
-  color: var(--muted);
-  font-size: 0.8rem;
-  font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  text-align: left;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
 }
 
-.cat-tab.active {
-  background: var(--accent);
-  color: #ffffff;
-  border-color: var(--accent);
+.cat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
 }
 
-.menu-sections {
+.cat-card:active {
+  transform: scale(0.98);
+}
+
+.cat-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.cat-card:hover img {
+  transform: scale(1.05);
+}
+
+.cat-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(14, 16, 15, 0.14) 0%, rgba(14, 16, 15, 0.84) 100%);
+  padding: 16px 18px;
   display: flex;
   flex-direction: column;
-  gap: 28px;
-  padding-top: 22px;
+  justify-content: flex-end;
+  color: #ffffff;
 }
 
-.menu-section {
-  scroll-margin-top: 136px;
+.cat-card-sub {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #e6a882;
+}
+
+.cat-card-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.cat-card-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.cat-card-arrow {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.prod-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 22px;
@@ -424,10 +500,10 @@ button {
 
 .section-banner {
   position: relative;
-  height: 136px;
+  height: 146px;
   border-radius: 16px;
   overflow: hidden;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .section-banner img {
@@ -443,7 +519,7 @@ button {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 14px 16px;
+  padding: 16px 18px;
   color: #ffffff;
 }
 
@@ -457,7 +533,7 @@ button {
 
 .section-title {
   font-family: "Cormorant Garamond", serif;
-  font-size: 2rem;
+  font-size: 2.1rem;
   font-weight: 700;
   line-height: 1.05;
 }
@@ -471,7 +547,7 @@ button {
   display: flex;
   align-items: center;
   gap: 13px;
-  padding: 12px 6px;
+  padding: 13px 6px;
   border-bottom: 1px dashed var(--border);
   border-radius: 12px;
   transition: background-color 0.2s ease;
