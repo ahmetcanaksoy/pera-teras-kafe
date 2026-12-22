@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 
@@ -43,7 +43,7 @@
     <img src="logo.png" alt="Pera Teras" class="hero-emblem" onerror="this.style.display='none'">
     <h1 class="hero-title">Sakin Teras,<br><span>Seçkin Tatlar</span></h1>
     <p class="hero-sub">Taze çekilmiş kahveler, özel bitki çayları ve günlük tatlılarla masanızda zahmetsiz bir deneyim.</p>
-    <button type="button" class="primary-cta hero-cta" onclick="openMenu()">
+    <button type="button" class="primary-cta hero-cta" onclick="openCategories()">
       <span>Menüyü Aç</span>
       <span class="cta-arrow">→</span>
     </button>
@@ -64,15 +64,25 @@
   </div>
 </main>
 
-<section id="menuScreen" class="screen menu-screen hidden">
-  <div class="sticky-cats">
-    <div class="wrap sticky-cats-inner">
+<section id="categoriesScreen" class="screen view-screen hidden">
+  <div class="wrap">
+    <div class="view-nav">
       <button type="button" class="back-btn" onclick="showHome()">← Giriş</button>
-      <div class="cat-tabs" id="catTabs"></div>
+      <span class="view-label">Menü</span>
     </div>
+    <h2 class="view-heading">Kategoriler</h2>
+    <div class="cat-grid" id="catGrid"></div>
   </div>
+</section>
 
-  <div class="wrap menu-sections" id="menuSections"></div>
+<section id="productsScreen" class="screen view-screen hidden">
+  <div class="wrap">
+    <div class="view-nav">
+      <button type="button" class="back-btn" onclick="openCategories()">← Kategoriler</button>
+      <span class="view-label" id="prodNavTitle"></span>
+    </div>
+    <div class="prod-card" id="prodContent"></div>
+  </div>
 </section>
 
 <script>
@@ -83,7 +93,7 @@ window.addEventListener("DOMContentLoaded", function () {
   }, 900);
 });
 </script>
-<script src="data.js?v=11"></script>
-<script src="app.js?v=11"></script>
+<script src="data.js?v=12"></script>
+<script src="app.js?v=12"></script>
 </body>
 </html>
